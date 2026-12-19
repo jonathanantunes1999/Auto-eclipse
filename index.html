@@ -73,9 +73,12 @@ nav.hide{transform:translateY(-100%)}
 @keyframes breathe{50%{transform:scale(1.08);opacity:.75}}
 .beam{position:absolute;left:-10%;right:-10%;top:58%;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:.5;transform:scaleX(0);transition:transform 2s var(--ease) 1.2s}
 .ready .beam{transform:scaleX(1)}
-.beam{top:auto;bottom:calc(12% + 4px)}
-.hero-car{position:absolute;right:2vw;bottom:12%;width:min(56vw,960px);z-index:1;opacity:0;will-change:transform}
-.hero-car svg{width:100%;overflow:visible;display:block}
+.beam{top:auto;bottom:calc(12% + 2px)}
+.hero-car{position:absolute;right:2vw;bottom:12%;width:min(52vw,900px);z-index:1;opacity:0;will-change:transform}
+.hero-car img{width:100%;height:auto;display:block;position:relative;z-index:2;filter:drop-shadow(0 20px 30px rgba(0,0,0,.6))}
+.gshadow{position:absolute;left:4%;right:-2%;bottom:-3%;height:9%;background:radial-gradient(closest-side,rgba(0,0,0,.85),transparent);z-index:1}
+.hbeam{position:absolute;right:92%;top:41%;width:70%;height:22%;background:linear-gradient(270deg,rgba(255,216,58,.45),transparent 80%);clip-path:polygon(100% 40%,0 0,0 100%,100% 60%);opacity:0;transition:opacity 1.6s ease;z-index:0;filter:blur(6px)}
+.car-lit .hbeam{opacity:1}
 .ready .hero-car{opacity:1;transition:opacity .8s ease .5s}
 .eyebrow{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:22px;display:flex;align-items:center;gap:14px}
 .eyebrow::before{content:"";width:36px;height:1px;background:var(--gold)}
@@ -202,6 +205,8 @@ footer img{height:26px;width:auto;opacity:.9}
 .stretch:focus-visible::after{outline:2px solid var(--gold);outline-offset:-4px;border-radius:20px}
 .card .pic svg{width:92%;color:inherit}
 .card:hover .pic svg{transform:scale(1.05) translateX(2%);color:inherit}
+.card .pic img.photo{width:92%;height:auto;position:relative;filter:drop-shadow(0 14px 18px rgba(0,0,0,.55));transition:transform .8s var(--ease)}
+.card:hover .pic img.photo{transform:scale(1.05)}
 .card .pic{background:radial-gradient(110% 80% at 50% 105%,#26262b,#0c0c0e)}
 
 /* simulador */
@@ -277,7 +282,7 @@ dialog[open]{animation:pop .6s var(--ease)}
   .grid{grid-template-columns:1fr}
   .scroll-cue{display:none}
   .hero{padding-bottom:40px}
-  .hero-car{right:0;bottom:56%;width:100vw}
+  .hero-car{right:0;bottom:56%;width:96vw}
   .beam{bottom:calc(56% + 4px)}
   .sticky-call{display:flex;position:fixed;left:16px;right:16px;bottom:16px;z-index:40;justify-content:center;transform:translateY(160%);transition:transform .6s var(--ease)}.sticky-call.show{transform:none}
   footer{padding-bottom:90px}
@@ -329,7 +334,7 @@ dialog[open]{animation:pop .6s var(--ease)}
   <div class="stage" aria-hidden="true">
     <div class="eclipse" id="eclipse"><div class="halo"></div><div class="core"></div><div class="moon"></div></div>
     <div class="beam"></div>
-    <div class="hero-car" id="heroCar" style="--c1:#26262b"><svg viewBox="0 0 800 260" data-car="beam" aria-hidden="true"></svg></div>
+    <div class="hero-car" id="heroCar"><div class="hbeam"></div><img src="assets/hero-car.webp" width="1500" height="554" alt="Mercedes-Benz Classe A AMG Line preto" fetchpriority="high"><div class="gshadow"></div></div>
   </div>
   <div class="scroll-cue fade d3">Scroll</div>
   <p class="eyebrow fade d1">Vila Franca de Xira · Desde 1996</p>
@@ -371,7 +376,7 @@ dialog[open]{animation:pop .6s var(--ease)}
       <article class="card reveal" data-fuel="Gasóleo" data-name="BMW 216 Active Tourer d Line Sport" data-year="Set. 2016" data-km="199 900 km" data-gear="Manual" data-power="116 Cv" data-price="10 800 €" style="--c1:#4b5663"><div class="pic"><svg viewBox="0 0 800 260" data-car aria-hidden="true"></svg><span class="ph">Foto aqui</span></div><div class="info"><h3><button class="stretch" type="button" aria-label="Ver detalhes: BMW 216 Active Tourer d Line Sport">BMW 216 Active Tourer d Line Sport</button></h3><div class="specs"><span>Set. 2016</span><span>199 900 km</span><span>Gasóleo</span><span>Manual</span></div><div class="price-row"><span class="price">10 800 €</span><span class="arrow"><svg><use href="#arr"/></svg></span></div></div></article>
       <article class="card reveal" data-fuel="Gasóleo" data-name="Jaguar F-Pace 2.0 i4D R-Sport AWD" data-year="Abr. 2017" data-km="144 000 km" data-gear="Automática" data-power="180 Cv" data-price="23 900 €" style="--c1:#d9d5cb"><div class="pic"><svg viewBox="0 0 800 260" data-car aria-hidden="true"></svg><span class="ph">Foto aqui</span></div><div class="info"><h3><button class="stretch" type="button" aria-label="Ver detalhes: Jaguar F-Pace 2.0 i4D R-Sport AWD">Jaguar F-Pace 2.0 i4D R-Sport AWD</button></h3><div class="specs"><span>Abr. 2017</span><span>144 000 km</span><span>Gasóleo</span><span>Automática</span></div><div class="price-row"><span class="price">23 900 €</span><span class="arrow"><svg><use href="#arr"/></svg></span></div></div></article>
       <article class="card reveal" data-fuel="Gasóleo" data-name="Jaguar XE R-Sport" data-year="Mai. 2017" data-km="138 000 km" data-gear="Automática" data-power="180 Cv" data-price="22 500 €" style="--c1:#c9ccd1"><div class="pic"><svg viewBox="0 0 800 260" data-car aria-hidden="true"></svg><span class="ph">Foto aqui</span></div><div class="info"><h3><button class="stretch" type="button" aria-label="Ver detalhes: Jaguar XE R-Sport">Jaguar XE R-Sport</button></h3><div class="specs"><span>Mai. 2017</span><span>138 000 km</span><span>Gasóleo</span><span>Automática</span></div><div class="price-row"><span class="price">22 500 €</span><span class="arrow"><svg><use href="#arr"/></svg></span></div></div></article>
-      <article class="card reveal" data-fuel="Híbrido" data-name="Mercedes-Benz A 250 e AMG Line" data-year="Out. 2022" data-km="98 000 km" data-gear="" data-power="" data-price="28 800 €" style="--c1:#17171a"><div class="pic"><span class="tag">Híbrido</span><svg viewBox="0 0 800 260" data-car aria-hidden="true"></svg><span class="ph">Foto aqui</span></div><div class="info"><h3><button class="stretch" type="button" aria-label="Ver detalhes: Mercedes-Benz A 250 e AMG Line">Mercedes-Benz A 250 e AMG Line</button></h3><div class="specs"><span>Out. 2022</span><span>98 000 km</span><span>Híbrido</span></div><div class="price-row"><span class="price">28 800 €</span><span class="arrow"><svg><use href="#arr"/></svg></span></div></div></article>
+      <article class="card reveal" data-fuel="Híbrido" data-name="Mercedes-Benz A 250 e AMG Line" data-year="Out. 2022" data-km="98 000 km" data-gear="" data-power="" data-price="28 800 €" style="--c1:#17171a"><div class="pic"><span class="tag">Híbrido</span><img class="photo" src="assets/hero-car.webp" alt="Mercedes-Benz A 250 e AMG Line" loading="lazy"></div><div class="info"><h3><button class="stretch" type="button" aria-label="Ver detalhes: Mercedes-Benz A 250 e AMG Line">Mercedes-Benz A 250 e AMG Line</button></h3><div class="specs"><span>Out. 2022</span><span>98 000 km</span><span>Híbrido</span></div><div class="price-row"><span class="price">28 800 €</span><span class="arrow"><svg><use href="#arr"/></svg></span></div></div></article>
       <article class="card reveal" data-fuel="Gasolina" data-name="Peugeot 2008 1.2 PureTech Active Pack" data-year="Abr. 2023" data-km="60 000 km" data-gear="" data-power="" data-price="18 900 €" style="--c1:#7a1f26"><div class="pic"><svg viewBox="0 0 800 260" data-car aria-hidden="true"></svg><span class="ph">Foto aqui</span></div><div class="info"><h3><button class="stretch" type="button" aria-label="Ver detalhes: Peugeot 2008 1.2 PureTech Active Pack">Peugeot 2008 1.2 PureTech Active Pack</button></h3><div class="specs"><span>Abr. 2023</span><span>60 000 km</span><span>Gasolina</span></div><div class="price-row"><span class="price">18 900 €</span><span class="arrow"><svg><use href="#arr"/></svg></span></div></div></article>
     </div>
   </div>
@@ -469,7 +474,7 @@ dialog[open]{animation:pop .6s var(--ease)}
 <dialog id="dlg" aria-labelledby="dName">
   <button class="x" type="button" id="dClose" aria-label="Fechar">×</button>
   <div class="dlg">
-    <div class="dpic"><svg viewBox="0 0 800 260" id="dCar" aria-hidden="true"></svg></div>
+    <div class="dpic"><svg viewBox="0 0 800 260" id="dCar" aria-hidden="true"></svg><img id="dImg" alt="" hidden style="width:100%;height:auto"></div>
     <div class="dinfo">
       <h3 id="dName"></h3>
       <ul id="dList"></ul>
@@ -558,7 +563,7 @@ dialog[open]{animation:pop .6s var(--ease)}
   });
   const easeOut = t => 1 - Math.pow(1 - t, 4);
   document.addEventListener('ready-go', () => { drive = performance.now() + 500; });
-  const startX = () => innerWidth * .8;
+  const startX = () => innerWidth * .2;
   (function loop(now) {
     cx += (mx - cx) * .05; cy += (my - cy) * .05;
     const s = scrollY, k = Math.min(s / innerHeight, 1.4);
@@ -566,10 +571,10 @@ dialog[open]{animation:pop .6s var(--ease)}
     ecl.style.opacity = Math.max(0, 1 - k * .8);
     // carro: entra a andar, depois reage ao scroll
     let intro = 0;
-    if (reduce) intro = 1; else if (drive) intro = Math.min(1, Math.max(0, (now - drive) / 2600));
+    if (reduce) intro = 1; else if (drive) intro = Math.min(1, Math.max(0, (now - drive) / 2200));
     const e = easeOut(intro), x = (1 - e) * startX() - s * .45;
     heroCar.style.transform = `translate3d(${x}px,${s * .06}px,0)`;
-    heroCar.style.opacity = Math.max(0, 1 - k * .9);
+    heroCar.style.opacity = Math.min(1, intro * 2) * Math.max(0, 1 - k * .9);
     const deg = -(x - startX()) / (2 * Math.PI * 47 * (heroCar.offsetWidth / 800)) * 360;
     spins.forEach(g => g.setAttribute('transform', `rotate(${deg % 360})`));
     heroCar.classList.toggle('car-lit', intro > .85);
@@ -653,6 +658,8 @@ dialog[open]{animation:pop .6s var(--ease)}
   function openCard(c) {
     const d = c.dataset;
     current = d.name;
+    const ph = $('img.photo', c), dImg = $('#dImg');
+    dImg.hidden = !ph; dCar.style.display = ph ? 'none' : ''; if (ph) { dImg.src = ph.src; dImg.alt = ph.alt; }
     dCar.innerHTML = carSVG(false); dCar.parentElement.style.setProperty('--c1', c.style.getPropertyValue('--c1'));
     $('#dName').textContent = d.name; $('#dPrice').textContent = d.price;
     $('#dList').innerHTML = [['Registo', d.year], ['Quilómetros', d.km], ['Combustível', d.fuel], ['Caixa', d.gear], ['Potência', d.power]].filter(r => r[1]).map(([a, b]) => `<li><span>${a}</span>${b}</li>`).join('');
