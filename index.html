@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Auto Eclipse — Stand automóvel</title>
-<meta name="description" content="Auto Eclipse. Viaturas selecionadas, revisão completa e acompanhamento do primeiro contacto à entrega.">
+<title>Auto Eclipse — Stand automóvel em Vila Franca de Xira</title>
+<meta name="description" content="Auto Eclipse, stand automóvel em Vila Franca de Xira desde 1996. Viaturas selecionadas, oficina, crédito e retoma.">
 <meta name="theme-color" content="#0a0a0b">
 <link rel="icon" href="assets/logo.webp">
 <style>
@@ -245,6 +245,22 @@ dialog[open]{animation:pop .6s var(--ease)}
 @media(max-width:1000px){.sim{grid-template-columns:1fr}}
 @media(max-width:720px){.dlg{grid-template-columns:1fr}.dlg .dpic{min-height:200px}}
 
+
+/* serviços */
+.svc{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--line)}
+.svc-i{position:relative;display:flex;flex-direction:column;gap:14px;padding:32px 28px 32px 0;min-height:300px;border-right:1px solid var(--line);transition:background .5s var(--ease),padding .6s var(--ease)}
+.svc-i:last-child{border-right:0}
+.svc-i span{font-size:13px;letter-spacing:.2em;color:var(--gold)}
+.svc-i h3{font-size:clamp(24px,2.4vw,34px);letter-spacing:-.03em;line-height:1.05;font-weight:600;margin-top:auto}
+.svc-i p{color:var(--mut);font-size:15px;max-width:26ch}
+.svc-i .arrow{position:absolute;top:28px;right:28px}
+.svc-i:hover{background:linear-gradient(180deg,transparent,rgba(255,204,0,.06));padding-left:20px}
+.svc-i:hover .arrow{background:var(--gold);border-color:var(--gold);color:#000;transform:rotate(-45deg)}
+.svc-i+.svc-i{padding-left:28px}
+.svc-i+.svc-i:hover{padding-left:36px}
+@media(max-width:1000px){.svc{grid-template-columns:1fr 1fr}.svc-i{min-height:240px;border-bottom:1px solid var(--line)}.svc-i:nth-child(2){border-right:0}.svc-i:nth-child(3){padding-left:0}}
+@media(max-width:560px){.svc{grid-template-columns:1fr}.svc-i,.svc-i+.svc-i{padding-left:0;border-right:0;min-height:0;padding-bottom:28px}.svc-i h3{margin-top:12px}}
+
 /* ---------- RESPONSIVE ---------- */
 @media(max-width:1000px){
   .grid{grid-template-columns:repeat(2,1fr)}
@@ -301,7 +317,7 @@ dialog[open]{animation:pop .6s var(--ease)}
   <div class="links" id="links">
     <a href="#stock">Viaturas</a>
     <a href="#sobre">O stand</a>
-    <a href="#processo">Como trabalhamos</a>
+    <a href="#servicos">Serviços</a>
     <a href="#simulador">Simulador</a>
     <a href="#contacto">Contacto</a>
   </div>
@@ -316,14 +332,14 @@ dialog[open]{animation:pop .6s var(--ease)}
     <div class="hero-car" id="heroCar" style="--c1:#26262b"><svg viewBox="0 0 800 260" data-car="beam" aria-hidden="true"></svg></div>
   </div>
   <div class="scroll-cue fade d3">Scroll</div>
-  <p class="eyebrow fade d1">Stand automóvel · Seminovos selecionados</p>
+  <p class="eyebrow fade d1">Vila Franca de Xira · Desde 1996</p>
   <h1 aria-label="O carro certo, à sua medida.">
     <span class="line"><span>O carro</span></span>
     <span class="line"><span>certo, sem</span></span>
     <span class="line"><span><em>sombras.</em></span></span>
   </h1>
   <div class="hero-foot">
-    <p class="fade d2">Cada viatura é escolhida, revista e explicada. Entra sem pressão e sai com a certeza do que está a levar.</p>
+    <p class="fade d2">Viaturas selecionadas e acompanhamento do primeiro contacto à entrega. Entra sem pressão e sai com a certeza do que está a levar.</p>
     <div class="hero-cta fade d3">
       <a href="#stock" class="btn" data-mag>Ver viaturas <svg><use href="#arr"/></svg></a>
       <a href="#contacto" class="btn ghost" data-mag>Falar connosco</a>
@@ -333,8 +349,8 @@ dialog[open]{animation:pop .6s var(--ease)}
 
 <div class="marquee" aria-hidden="true">
   <div class="track" id="track">
-    <span>Audi</span><span>BMW</span><span>Mercedes-Benz</span><span>Volkswagen</span><span>Porsche</span><span>Volvo</span><span>Seat</span><span>Renault</span>
-    <span>Audi</span><span>BMW</span><span>Mercedes-Benz</span><span>Volkswagen</span><span>Porsche</span><span>Volvo</span><span>Seat</span><span>Renault</span>
+    <span>Audi</span><span>BMW</span><span>Jaguar</span><span>Mercedes-Benz</span><span>Nissan</span><span>Opel</span><span>Peugeot</span><span>Porsche</span><span>Renault</span>
+    <span>Audi</span><span>BMW</span><span>Jaguar</span><span>Mercedes-Benz</span><span>Nissan</span><span>Opel</span><span>Peugeot</span><span>Porsche</span><span>Renault</span>
   </div>
 </div>
 
@@ -342,34 +358,48 @@ dialog[open]{animation:pop .6s var(--ease)}
   <div class="wrap">
     <div class="sec-head">
       <h2 class="reveal">Em stock <em>agora.</em></h2>
-      <p class="reveal">Uma seleção curta, de propósito. Se não a escolheríamos para nós, não está aqui.</p>
+      <p class="reveal">Alguns dos carros que temos agora no stand. Preços e disponibilidade confirmados por nós.</p>
     </div>
     <div class="filters reveal" role="group" aria-label="Filtrar viaturas">
       <button class="chip" aria-pressed="true" data-f="all">Todas</button>
-      <button class="chip" aria-pressed="false" data-f="Diesel">Diesel</button>
+      <button class="chip" aria-pressed="false" data-f="Gasóleo">Gasóleo</button>
       <button class="chip" aria-pressed="false" data-f="Gasolina">Gasolina</button>
       <button class="chip" aria-pressed="false" data-f="Híbrido">Híbrido</button>
-      <button class="chip" aria-pressed="false" data-f="Elétrico">Elétrico</button>
     </div>
     <div class="grid" id="grid">
-      <article class="card reveal" data-fuel="Diesel" data-name="Marca Modelo 2.0 TDI" data-year="2021" data-km="62 000 km" data-gear="Automático" data-price="00 000 €" style="--c1:#34353b"><div class="pic"><span class="tag">Destaque</span><svg viewBox="0 0 800 260" data-car aria-hidden="true"></svg><span class="ph">Foto aqui</span></div><div class="info"><h3><button class="stretch" type="button" aria-label="Ver detalhes: Marca Modelo 2.0 TDI">Marca Modelo 2.0 TDI</button></h3><div class="specs"><span>2021</span><span>62 000 km</span><span>Diesel</span><span>Automático</span></div><div class="price-row"><span class="price">00 000 €</span><span class="arrow"><svg><use href="#arr"/></svg></span></div></div></article>
-      <article class="card reveal" data-fuel="Gasolina" data-name="Marca Modelo 1.5 TSI" data-year="2022" data-km="34 000 km" data-gear="Manual" data-price="00 000 €" style="--c1:#d9d5cb"><div class="pic"><span class="tag">Novo</span><svg viewBox="0 0 800 260" data-car aria-hidden="true"></svg><span class="ph">Foto aqui</span></div><div class="info"><h3><button class="stretch" type="button" aria-label="Ver detalhes: Marca Modelo 1.5 TSI">Marca Modelo 1.5 TSI</button></h3><div class="specs"><span>2022</span><span>34 000 km</span><span>Gasolina</span><span>Manual</span></div><div class="price-row"><span class="price">00 000 €</span><span class="arrow"><svg><use href="#arr"/></svg></span></div></div></article>
-      <article class="card reveal" data-fuel="Híbrido" data-name="Marca Modelo Hybrid" data-year="2023" data-km="18 000 km" data-gear="Automático" data-price="00 000 €" style="--c1:#1f3350"><div class="pic"><svg viewBox="0 0 800 260" data-car aria-hidden="true"></svg><span class="ph">Foto aqui</span></div><div class="info"><h3><button class="stretch" type="button" aria-label="Ver detalhes: Marca Modelo Hybrid">Marca Modelo Hybrid</button></h3><div class="specs"><span>2023</span><span>18 000 km</span><span>Híbrido</span><span>Automático</span></div><div class="price-row"><span class="price">00 000 €</span><span class="arrow"><svg><use href="#arr"/></svg></span></div></div></article>
-      <article class="card reveal" data-fuel="Elétrico" data-name="Marca Modelo Electric" data-year="2023" data-km="21 000 km" data-gear="Automático" data-price="00 000 €" style="--c1:#9a9ea6"><div class="pic"><span class="tag">Elétrico</span><svg viewBox="0 0 800 260" data-car aria-hidden="true"></svg><span class="ph">Foto aqui</span></div><div class="info"><h3><button class="stretch" type="button" aria-label="Ver detalhes: Marca Modelo Electric">Marca Modelo Electric</button></h3><div class="specs"><span>2023</span><span>21 000 km</span><span>Elétrico</span><span>Automático</span></div><div class="price-row"><span class="price">00 000 €</span><span class="arrow"><svg><use href="#arr"/></svg></span></div></div></article>
-      <article class="card reveal" data-fuel="Diesel" data-name="Marca Modelo 2.0 CDI" data-year="2020" data-km="88 000 km" data-gear="Automático" data-price="00 000 €" style="--c1:#5e1d23"><div class="pic"><svg viewBox="0 0 800 260" data-car aria-hidden="true"></svg><span class="ph">Foto aqui</span></div><div class="info"><h3><button class="stretch" type="button" aria-label="Ver detalhes: Marca Modelo 2.0 CDI">Marca Modelo 2.0 CDI</button></h3><div class="specs"><span>2020</span><span>88 000 km</span><span>Diesel</span><span>Automático</span></div><div class="price-row"><span class="price">00 000 €</span><span class="arrow"><svg><use href="#arr"/></svg></span></div></div></article>
-      <article class="card reveal" data-fuel="Gasolina" data-name="Marca Modelo 1.0 Turbo" data-year="2022" data-km="27 000 km" data-gear="Manual" data-price="00 000 €" style="--c1:#151517"><div class="pic"><svg viewBox="0 0 800 260" data-car aria-hidden="true"></svg><span class="ph">Foto aqui</span></div><div class="info"><h3><button class="stretch" type="button" aria-label="Ver detalhes: Marca Modelo 1.0 Turbo">Marca Modelo 1.0 Turbo</button></h3><div class="specs"><span>2022</span><span>27 000 km</span><span>Gasolina</span><span>Manual</span></div><div class="price-row"><span class="price">00 000 €</span><span class="arrow"><svg><use href="#arr"/></svg></span></div></div></article>
+      <article class="card reveal" data-fuel="Gasóleo" data-name="BMW 116 D EfficientDynamics" data-year="Ago. 2019" data-km="142 000 km" data-gear="Manual" data-power="116 Cv" data-price="19 800 €" style="--c1:#27456f"><div class="pic"><span class="tag">Destaque</span><svg viewBox="0 0 800 260" data-car aria-hidden="true"></svg><span class="ph">Foto aqui</span></div><div class="info"><h3><button class="stretch" type="button" aria-label="Ver detalhes: BMW 116 D EfficientDynamics">BMW 116 D EfficientDynamics</button></h3><div class="specs"><span>Ago. 2019</span><span>142 000 km</span><span>Gasóleo</span><span>Manual</span></div><div class="price-row"><span class="price">19 800 €</span><span class="arrow"><svg><use href="#arr"/></svg></span></div></div></article>
+      <article class="card reveal" data-fuel="Gasóleo" data-name="BMW 216 Active Tourer d Line Sport" data-year="Set. 2016" data-km="199 900 km" data-gear="Manual" data-power="116 Cv" data-price="10 800 €" style="--c1:#4b5663"><div class="pic"><svg viewBox="0 0 800 260" data-car aria-hidden="true"></svg><span class="ph">Foto aqui</span></div><div class="info"><h3><button class="stretch" type="button" aria-label="Ver detalhes: BMW 216 Active Tourer d Line Sport">BMW 216 Active Tourer d Line Sport</button></h3><div class="specs"><span>Set. 2016</span><span>199 900 km</span><span>Gasóleo</span><span>Manual</span></div><div class="price-row"><span class="price">10 800 €</span><span class="arrow"><svg><use href="#arr"/></svg></span></div></div></article>
+      <article class="card reveal" data-fuel="Gasóleo" data-name="Jaguar F-Pace 2.0 i4D R-Sport AWD" data-year="Abr. 2017" data-km="144 000 km" data-gear="Automática" data-power="180 Cv" data-price="23 900 €" style="--c1:#d9d5cb"><div class="pic"><svg viewBox="0 0 800 260" data-car aria-hidden="true"></svg><span class="ph">Foto aqui</span></div><div class="info"><h3><button class="stretch" type="button" aria-label="Ver detalhes: Jaguar F-Pace 2.0 i4D R-Sport AWD">Jaguar F-Pace 2.0 i4D R-Sport AWD</button></h3><div class="specs"><span>Abr. 2017</span><span>144 000 km</span><span>Gasóleo</span><span>Automática</span></div><div class="price-row"><span class="price">23 900 €</span><span class="arrow"><svg><use href="#arr"/></svg></span></div></div></article>
+      <article class="card reveal" data-fuel="Gasóleo" data-name="Jaguar XE R-Sport" data-year="Mai. 2017" data-km="138 000 km" data-gear="Automática" data-power="180 Cv" data-price="22 500 €" style="--c1:#c9ccd1"><div class="pic"><svg viewBox="0 0 800 260" data-car aria-hidden="true"></svg><span class="ph">Foto aqui</span></div><div class="info"><h3><button class="stretch" type="button" aria-label="Ver detalhes: Jaguar XE R-Sport">Jaguar XE R-Sport</button></h3><div class="specs"><span>Mai. 2017</span><span>138 000 km</span><span>Gasóleo</span><span>Automática</span></div><div class="price-row"><span class="price">22 500 €</span><span class="arrow"><svg><use href="#arr"/></svg></span></div></div></article>
+      <article class="card reveal" data-fuel="Híbrido" data-name="Mercedes-Benz A 250 e AMG Line" data-year="Out. 2022" data-km="98 000 km" data-gear="" data-power="" data-price="28 800 €" style="--c1:#17171a"><div class="pic"><span class="tag">Híbrido</span><svg viewBox="0 0 800 260" data-car aria-hidden="true"></svg><span class="ph">Foto aqui</span></div><div class="info"><h3><button class="stretch" type="button" aria-label="Ver detalhes: Mercedes-Benz A 250 e AMG Line">Mercedes-Benz A 250 e AMG Line</button></h3><div class="specs"><span>Out. 2022</span><span>98 000 km</span><span>Híbrido</span></div><div class="price-row"><span class="price">28 800 €</span><span class="arrow"><svg><use href="#arr"/></svg></span></div></div></article>
+      <article class="card reveal" data-fuel="Gasolina" data-name="Peugeot 2008 1.2 PureTech Active Pack" data-year="Abr. 2023" data-km="60 000 km" data-gear="" data-power="" data-price="18 900 €" style="--c1:#7a1f26"><div class="pic"><svg viewBox="0 0 800 260" data-car aria-hidden="true"></svg><span class="ph">Foto aqui</span></div><div class="info"><h3><button class="stretch" type="button" aria-label="Ver detalhes: Peugeot 2008 1.2 PureTech Active Pack">Peugeot 2008 1.2 PureTech Active Pack</button></h3><div class="specs"><span>Abr. 2023</span><span>60 000 km</span><span>Gasolina</span></div><div class="price-row"><span class="price">18 900 €</span><span class="arrow"><svg><use href="#arr"/></svg></span></div></div></article>
     </div>
   </div>
 </section>
 
 <section class="manifesto" id="sobre">
   <div class="wrap">
-    <p class="big" id="big" data-gold="sombras,confiança">Acreditamos que comprar um carro deve ser claro. Sem letras pequenas, sem surpresas, sem sombras. Só um bom carro e a confiança de quem o vende.</p>
+    <p class="big" id="big" data-gold="sombras,1996">Desde 1996 que ajudamos famílias de Vila Franca de Xira a encontrar o carro certo. Sem letras pequenas, sem surpresas, sem sombras.</p>
     <div class="nums">
-      <div class="num reveal"><b><span data-count="100">0</span><i>%</i></b><span>Viaturas revistas antes de entrar em stock</span></div>
-      <div class="num reveal"><b><span data-count="12">0</span><i>m</i></b><span>De garantia nas viaturas selecionadas</span></div>
-      <div class="num reveal"><b><span data-count="48">0</span><i>h</i></b><span>Para uma resposta ao seu pedido</span></div>
-      <div class="num reveal"><b><span data-count="1">0</span><i>×</i></b><span>Uma só pessoa consigo do início ao fim</span></div>
+      <div class="num reveal"><b><i>+</i><span data-count="20">0</span></b><span>Anos de atividade. Começámos em 1996</span></div>
+      <div class="num reveal"><b><i>+</i><span data-count="20000">0</span></b><span>Clientes satisfeitos</span></div>
+      <div class="num reveal"><b><span data-count="2">0</span></b><span>Espaços em Vila Franca de Xira</span></div>
+      <div class="num reveal"><b><span data-count="4">0</span></b><span>Serviços sob o mesmo teto</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="servicos">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="reveal">Mais do que <em>vender carros.</em></h2>
+      <p class="reveal">Do carro novo para si ao carro que já tem. Tratamos de tudo no mesmo sítio.</p>
+    </div>
+    <div class="svc">
+      <a class="svc-i reveal" href="#contacto" data-svc="Quero marcar um serviço de oficina"><span>01</span><h3>Serviços de oficina</h3><p>Manutenção e reparação com quem conhece o seu carro.</p><i class="arrow"><svg><use href="#arr"/></svg></i></a>
+      <a class="svc-i reveal" href="#contacto" data-svc="Quero falar com a consultoria automóvel"><span>02</span><h3>Consultoria automóvel</h3><p>Ajudamos a escolher o carro certo para o seu uso e orçamento.</p><i class="arrow"><svg><use href="#arr"/></svg></i></a>
+      <a class="svc-i reveal" href="#simulador" data-svc="Quero uma simulação de crédito"><span>03</span><h3>Intermediação de crédito</h3><p>Tratamos do financiamento por si, sem andar de banco em banco.</p><i class="arrow"><svg><use href="#arr"/></svg></i></a>
+      <a class="svc-i reveal" href="#contacto" data-svc="Quero avaliar a minha retoma"><span>04</span><h3>Compramos o seu carro</h3><p>Avaliamos o seu carro e fazemos-lhe uma proposta.</p><i class="arrow"><svg><use href="#arr"/></svg></i></a>
     </div>
   </div>
 </section>
@@ -378,10 +408,10 @@ dialog[open]{animation:pop .6s var(--ease)}
   <div class="wrap">
     <div class="sec-head"><h2 class="reveal">Simples, <em>do início ao fim.</em></h2></div>
     <div class="steps">
-      <div class="step reveal"><span class="n">01</span><h3>Escolhe</h3><p>Vê o stock online ou visita o stand. Dizemos-lhe o que cada carro tem de bom e o que tem de menos bom.</p></div>
-      <div class="step reveal"><span class="n">02</span><h3>Experimenta</h3><p>Test drive sem pressa. Marcamos à sua hora e o carro está pronto quando chegar.</p></div>
-      <div class="step reveal"><span class="n">03</span><h3>Financia</h3><p>Simulamos o crédito consigo e avaliamos a sua retoma na hora, com valores claros.</p></div>
-      <div class="step reveal"><span class="n">04</span><h3>Leva</h3><p>Documentos tratados, carro revisto e limpo. Só falta virar a chave.</p></div>
+      <div class="step reveal"><span class="n">01</span><h3>Escolhe</h3><p>Vê o stock online ou visita-nos. Explicamos o que cada carro tem de bom e o que tem de menos bom.</p></div>
+      <div class="step reveal"><span class="n">02</span><h3>Experimenta</h3><p>Test drive sem pressa, marcado à sua hora.</p></div>
+      <div class="step reveal"><span class="n">03</span><h3>Financia</h3><p>Tratamos da intermediação de crédito e avaliamos a sua retoma, com valores claros.</p></div>
+      <div class="step reveal"><span class="n">04</span><h3>Leva</h3><p>Documentos tratados e carro pronto. Só falta virar a chave.</p></div>
     </div>
   </div>
 </section>
@@ -422,10 +452,10 @@ dialog[open]{animation:pop .6s var(--ease)}
         <p class="ok" id="ok" role="status">Recebido. Entramos em contacto em breve.</p>
       </form>
       <div class="info-list reveal">
-        <div><small>Morada</small>Rua Exemplo, 00<br>0000-000 Localidade</div>
-        <div><small>Telefone</small><a href="tel:+351000000000">+351 000 000 000</a></div>
+        <div><small>Auto Eclipse</small>Rua Joaquim Pedro Monteiro n.º 26<br>2600-162 Vila Franca de Xira<br><a href="tel:+351263283102">263 283 102</a> · <a href="tel:+351966097081">966 097 081</a></div>
+        <div><small>Auto Eclipse e Oficina</small>Rua Gago Coutinho n.º 42<br>2600-017 Vila Franca de Xira<br><a href="tel:+351263299153">263 299 153</a> · <a href="tel:+351969196725">969 196 725</a></div>
         <div><small>Email</small><a href="mailto:geral@autoeclipse.pt">geral@autoeclipse.pt</a></div>
-        <div><small>Horário</small>Seg–Sex 9h–19h<br>Sáb 10h–17h</div>
+        <div><small>Horário</small>Seg–Sex a partir das 09:00<br>Sáb 09:00–13:00<br><span class="fine">Confirme o horário de fecho por telefone.</span></div>
       </div>
     </div>
   </div>
@@ -433,7 +463,7 @@ dialog[open]{animation:pop .6s var(--ease)}
 
 <footer>
   <img src="assets/logo.webp" alt="Auto Eclipse">
-  <span>© <span id="yr"></span> Auto Eclipse. Todos os direitos reservados.</span>
+  <span>© <span id="yr"></span> Auto Eclipse – Comércio Automóvel Lda · NIF 504776541</span>
 </footer>
 
 <dialog id="dlg" aria-labelledby="dName">
@@ -449,7 +479,7 @@ dialog[open]{animation:pop .6s var(--ease)}
   </div>
 </dialog>
 
-<a class="btn sticky-call" href="tel:+351000000000">Ligar agora</a>
+<a class="btn sticky-call" href="tel:+351966097081">Ligar agora</a>
 
 <script>
 (() => {
@@ -592,7 +622,7 @@ dialog[open]{animation:pop .6s var(--ease)}
     if (!e.isIntersecting) return; cio.unobserve(e.target);
     const el = $('[data-count]', e.target), end = +el.dataset.count, t0 = performance.now(), d = reduce ? 1 : 1600;
     (function f(t) {
-      const p = Math.min(1, (t - t0) / d); el.textContent = Math.round(end * (1 - Math.pow(1 - p, 4)));
+      const p = Math.min(1, (t - t0) / d); el.textContent = Math.round(end * (1 - Math.pow(1 - p, 4))).toLocaleString('pt-PT');
       if (p < 1) requestAnimationFrame(f);
     })(t0);
   }), { threshold: .6 });
@@ -625,7 +655,7 @@ dialog[open]{animation:pop .6s var(--ease)}
     current = d.name;
     dCar.innerHTML = carSVG(false); dCar.parentElement.style.setProperty('--c1', c.style.getPropertyValue('--c1'));
     $('#dName').textContent = d.name; $('#dPrice').textContent = d.price;
-    $('#dList').innerHTML = [['Ano', d.year], ['Quilómetros', d.km], ['Combustível', d.fuel], ['Caixa', d.gear], ['Garantia', '12 meses']].map(([a, b]) => `<li><span>${a}</span>${b}</li>`).join('');
+    $('#dList').innerHTML = [['Registo', d.year], ['Quilómetros', d.km], ['Combustível', d.fuel], ['Caixa', d.gear], ['Potência', d.power]].filter(r => r[1]).map(([a, b]) => `<li><span>${a}</span>${b}</li>`).join('');
     dlg.showModal();
   }
   $$('.card').forEach(c => $('.stretch', c).addEventListener('click', () => openCard(c)));
@@ -639,6 +669,8 @@ dialog[open]{animation:pop .6s var(--ease)}
   $$('[data-interest=credito]').forEach(b => b.addEventListener('click', () => {
     $('#int').selectedIndex = 2; $('#msg').value = `Simulação: viatura ${eur(+sP.value)}, entrada ${sE.value}%, ${sZ.value} meses.`;
   }));
+
+  $$('.svc-i').forEach(a => a.addEventListener('click', () => { if (a.dataset.svc) { $('#int').value = ['Quero ver uma viatura','Quero avaliar a minha retoma','Quero uma simulação de crédito','Outro assunto'][a.dataset.svc.includes('retoma')?1:a.dataset.svc.includes('crédito')?2:3]; $('#msg').value = a.dataset.svc + '.'; } }));
 
   /* formulário (demo: ligar a email/serviço antes de publicar) */
   $('#form').addEventListener('submit', e => {
