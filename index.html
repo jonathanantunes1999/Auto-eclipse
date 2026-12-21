@@ -218,13 +218,11 @@
   })(t0);
 
   /* nav */
-  const nav = $('#nav'); let lastY = 0;
+  const nav = $('#nav');
   addEventListener('scroll', () => {
     const y = scrollY;
     nav.classList.toggle('scrolled', y > 40);
     $('.sticky-call').classList.toggle('show', y > innerHeight * .9);
-    nav.classList.toggle('hide', y > lastY && y > 500 && !document.body.classList.contains('menu-open'));
-    lastY = y;
   }, { passive: true });
   const burger = $('#burger');
   burger.addEventListener('click', () => {
