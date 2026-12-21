@@ -95,11 +95,13 @@ h1 em{font-style:normal;color:var(--gold)}
 @keyframes cue{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
 
 /* ---------- MARQUEE ---------- */
-.marquee{border-block:1px solid var(--line);overflow:hidden;padding:26px 0;background:var(--bg2)}
-.track{display:flex;gap:64px;width:max-content;animation:slide 38s linear infinite}
+.marquee{border-block:1px solid var(--line);overflow:hidden;padding:30px 0;background:var(--bg2)}
+.track{display:flex;gap:0;width:max-content;animation:slide 38s linear infinite}
 .marquee:hover .track{animation-play-state:paused}
-.track span{font-size:clamp(22px,3vw,38px);letter-spacing:-.02em;color:var(--mut);white-space:nowrap;display:flex;align-items:center;gap:64px}
-.track span::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--gold)}
+.brand{display:flex;align-items:center;justify-content:center;padding:0 clamp(34px,5vw,76px);color:#77756f;transition:color .45s,transform .45s var(--ease);cursor:default}
+.brand i{display:block;width:64px;height:48px;background:currentColor;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
+.brand .wm{font-size:20px;font-weight:500;letter-spacing:.34em;margin-right:-.34em;line-height:46px}
+.brand:hover{color:var(--gold);transform:translateY(-4px)}
 @keyframes slide{to{transform:translateX(-50%)}}
 .js-m .track{animation:none;will-change:transform}
 
@@ -372,8 +374,8 @@ body::after{inset:-30%;animation:grain 1.2s steps(6) infinite}
 
 <div class="marquee" aria-hidden="true">
   <div class="track" id="track">
-    <span>Audi</span><span>BMW</span><span>Jaguar</span><span>Mercedes-Benz</span><span>Nissan</span><span>Opel</span><span>Peugeot</span><span>Porsche</span><span>Renault</span>
-    <span>Audi</span><span>BMW</span><span>Jaguar</span><span>Mercedes-Benz</span><span>Nissan</span><span>Opel</span><span>Peugeot</span><span>Porsche</span><span>Renault</span>
+    <span class="brand" role="img" aria-label="Audi" title="Audi"><i style="--m:url(assets/brands/audi.svg)"></i></span><span class="brand" role="img" aria-label="BMW" title="BMW"><i style="--m:url(assets/brands/bmw.svg)"></i></span><span class="brand" role="img" aria-label="Jaguar" title="Jaguar"><b class="wm">JAGUAR</b></span><span class="brand" role="img" aria-label="Mercedes-Benz" title="Mercedes-Benz"><i style="--m:url(assets/brands/mercedes.svg)"></i></span><span class="brand" role="img" aria-label="Nissan" title="Nissan"><i style="--m:url(assets/brands/nissan.svg)"></i></span><span class="brand" role="img" aria-label="Opel" title="Opel"><i style="--m:url(assets/brands/opel.svg)"></i></span><span class="brand" role="img" aria-label="Peugeot" title="Peugeot"><i style="--m:url(assets/brands/peugeot.svg)"></i></span><span class="brand" role="img" aria-label="Porsche" title="Porsche"><i style="--m:url(assets/brands/porsche.svg)"></i></span><span class="brand" role="img" aria-label="Renault" title="Renault"><i style="--m:url(assets/brands/renault.svg)"></i></span>
+    <span class="brand" role="img" aria-label="Audi" title="Audi"><i style="--m:url(assets/brands/audi.svg)"></i></span><span class="brand" role="img" aria-label="BMW" title="BMW"><i style="--m:url(assets/brands/bmw.svg)"></i></span><span class="brand" role="img" aria-label="Jaguar" title="Jaguar"><b class="wm">JAGUAR</b></span><span class="brand" role="img" aria-label="Mercedes-Benz" title="Mercedes-Benz"><i style="--m:url(assets/brands/mercedes.svg)"></i></span><span class="brand" role="img" aria-label="Nissan" title="Nissan"><i style="--m:url(assets/brands/nissan.svg)"></i></span><span class="brand" role="img" aria-label="Opel" title="Opel"><i style="--m:url(assets/brands/opel.svg)"></i></span><span class="brand" role="img" aria-label="Peugeot" title="Peugeot"><i style="--m:url(assets/brands/peugeot.svg)"></i></span><span class="brand" role="img" aria-label="Porsche" title="Porsche"><i style="--m:url(assets/brands/porsche.svg)"></i></span><span class="brand" role="img" aria-label="Renault" title="Renault"><i style="--m:url(assets/brands/renault.svg)"></i></span>
   </div>
 </div>
 
