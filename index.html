@@ -64,24 +64,16 @@ nav.hide{transform:translateY(-100%)}
 
 /* ---------- HERO ---------- */
 .hero{position:relative;height:100svh;min-height:560px;overflow:hidden;isolation:isolate;background:#050506}
-.reveal-wrap{position:absolute;inset:0;z-index:0;clip-path:circle(0% at 50% 56%);transition:clip-path 2.4s var(--ease) .2s}
-.ready .reveal-wrap{clip-path:circle(150% at 50% 56%)}
-.scene{position:absolute;left:50%;bottom:90px;translate:-50% 0;width:max(100vw,calc((100svh - 90px) * 1.4749));aspect-ratio:2000/1356;container-type:inline-size;transform-origin:50% 72%;will-change:transform}
-.scene-in{position:absolute;inset:0;will-change:transform}
-.scene-in img{position:absolute;inset:0;width:100%;height:100%;display:block;user-select:none;-webkit-user-drag:none;pointer-events:none}
-.bgimg{-webkit-mask-image:linear-gradient(180deg,transparent,#000 16%,#000 94%,transparent);mask-image:linear-gradient(180deg,transparent,#000 16%,#000 94%,transparent)}
-.fgimg{z-index:4}
-.halo-ring{position:absolute;z-index:1;left:50%;top:50%;width:66%;aspect-ratio:1;border-radius:50%;translate:-50% -50%;pointer-events:none;opacity:0;
-  box-shadow:0 0 0 1.5px rgba(255,204,0,.7),0 0 120px rgba(255,204,0,.32),inset 0 0 180px rgba(255,204,0,.12);
-  -webkit-mask-image:linear-gradient(180deg,#000 0,#000 45%,transparent 66%);mask-image:linear-gradient(180deg,#000 0,#000 45%,transparent 66%);
-  transition:opacity 2s ease .6s}
-.ready .halo-ring{opacity:1}
-.bigtxt{position:absolute;z-index:2;left:0;right:0;top:29%;overflow:hidden;padding:0 0 .04em;pointer-events:none;will-change:transform}
-.bt{display:block;text-align:center;white-space:nowrap;font-weight:700;font-size:11.2cqw;line-height:.92;letter-spacing:-.045em;text-transform:uppercase;color:#efece4}
-.bt .l{display:inline-block;transform:translateY(108%);transition:transform 1.6s var(--ease) calc(1s + var(--i) * .06s)}
+#eclipseCv{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:0}
+.swoosh-wrap{position:absolute;z-index:2;left:50%;top:60%;width:min(74vw,1100px);translate:-50% 0;pointer-events:none;will-change:transform}
+.swoosh{width:100%;height:auto;display:block;clip-path:inset(-90px 100% -90px -90px);filter:drop-shadow(0 0 18px rgba(255,204,0,.55)) drop-shadow(0 0 60px rgba(255,204,0,.25));transition:clip-path 2.2s var(--ease) 1.6s}
+.ready .swoosh{clip-path:inset(-90px -90px -90px -90px)}
+.bigtxt{position:absolute;z-index:3;left:0;right:0;top:31%;overflow:hidden;padding:0 0 .06em;pointer-events:none;will-change:transform}
+.bt{display:block;text-align:center;white-space:nowrap;font-weight:700;font-size:11.4vw;line-height:.92;letter-spacing:-.045em;text-transform:uppercase;color:#f4f1ea}
+.bt .l{display:inline-block;transform:translateY(108%);transition:transform 1.6s var(--ease) calc(1.2s + var(--i) * .06s)}
 .ready .bt .l{transform:none}
-.hero-shade{position:absolute;inset:0;z-index:5;pointer-events:none;background:linear-gradient(180deg,rgba(5,5,6,.75) 0%,rgba(5,5,6,.2) 16%,rgba(5,5,6,0) 32%,rgba(5,5,6,.35) 68%,rgba(5,5,6,.94) 100%),radial-gradient(130% 100% at 50% 55%,transparent 58%,rgba(5,5,6,.5))}
-#totality{position:absolute;inset:0;z-index:6;pointer-events:none;--r:0%;background:radial-gradient(circle at 50% 56%,#000 0,#000 var(--r),rgba(255,204,0,.6) calc(var(--r) + 1.2%),rgba(255,204,0,.14) calc(var(--r) + 7%),transparent calc(var(--r) + 22%));opacity:0}
+.hero-shade{position:absolute;inset:0;z-index:4;pointer-events:none;background:linear-gradient(180deg,rgba(5,5,6,.6) 0%,rgba(5,5,6,0) 22%,rgba(5,5,6,0) 62%,rgba(5,5,6,.85) 100%)}
+#totality{position:absolute;inset:0;z-index:6;pointer-events:none;--r:0%;background:radial-gradient(circle at 50% 50%,#000 0,#000 var(--r),rgba(255,204,0,.6) calc(var(--r) + 1.2%),rgba(255,204,0,.14) calc(var(--r) + 7%),transparent calc(var(--r) + 22%));opacity:0}
 .hero-top,.hero-foot{position:absolute;z-index:7;left:var(--pad);right:var(--pad)}
 .hero-top{top:104px}
 .hero-foot{bottom:44px;display:flex;justify-content:space-between;align-items:flex-end;gap:32px}
@@ -90,14 +82,14 @@ nav.hide{transform:translateY(-100%)}
 h1{font-size:clamp(30px,4.1vw,66px);line-height:1;letter-spacing:-.04em;font-weight:600;text-shadow:0 2px 40px rgba(0,0,0,.5)}
 h1 em{font-style:normal;color:var(--gold)}
 .line{display:block;overflow:hidden;padding-bottom:.08em}
-.line>span{display:block;transform:translateY(110%);transition:transform 1.4s var(--ease) 1.6s}
+.line>span{display:block;transform:translateY(110%);transition:transform 1.4s var(--ease) 1.9s}
 .ready .line>span{transform:none}
-.ready .line:nth-child(2)>span{transition-delay:1.75s}
+.ready .line:nth-child(2)>span{transition-delay:2.05s}
 .hero-foot p{max-width:40ch;color:#b9b5ab;font-size:16px;margin-top:16px}
 .hero-cta{display:flex;gap:12px;flex-wrap:wrap}
 .fade{opacity:0;transform:translateY(18px);transition:opacity 1.2s var(--ease),transform 1.2s var(--ease)}
 .ready .fade{opacity:1;transform:none}
-.ready .d1{transition-delay:.8s}.ready .d2{transition-delay:2.1s}.ready .d3{transition-delay:2.3s}
+.ready .d1{transition-delay:.8s}.ready .d2{transition-delay:2.3s}.ready .d3{transition-delay:2.5s}
 .scroll-cue{position:absolute;z-index:7;right:var(--pad);top:46%;writing-mode:vertical-rl;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:#b9b5ab;display:flex;align-items:center;gap:14px}
 .scroll-cue::after{content:"";width:1px;height:60px;background:linear-gradient(var(--gold),transparent);animation:cue 2.2s ease-in-out infinite;transform-origin:top}
 @keyframes cue{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
@@ -310,12 +302,11 @@ body::after{inset:-30%;animation:grain 1.2s steps(6) infinite}
   .menu-open .links{display:flex;position:fixed;inset:0;background:var(--bg);flex-direction:column;justify-content:center;align-items:flex-start;padding:0 var(--pad);gap:18px;font-size:42px;letter-spacing:-.04em;color:var(--txt);z-index:-1}
   .grid{grid-template-columns:1fr}
   .scroll-cue{display:none}
-  .scene{width:118vw;bottom:36%}
-  .bt{font-size:12cqw}
+  .swoosh-wrap{width:104vw;top:58%}
+  .bt{font-size:13vw}
   .hero-top{top:92px}
   .hero-foot{bottom:28px;flex-direction:column;align-items:flex-start;gap:20px}
   .hero-foot p{font-size:15px;margin-top:12px}
-  .hero-shade{background:linear-gradient(180deg,rgba(5,5,6,.7),rgba(5,5,6,0) 30%,rgba(5,5,6,.2) 55%,rgba(5,5,6,.92) 100%)}
   .sticky-call{display:flex;position:fixed;left:16px;right:16px;bottom:16px;z-index:40;justify-content:center;transform:translateY(160%);transition:transform .6s var(--ease)}.sticky-call.show{transform:none}
   footer{padding-bottom:90px}
 }
@@ -357,23 +348,16 @@ body::after{inset:-30%;animation:grain 1.2s steps(6) infinite}
 </nav>
 
 <header class="hero" id="topo">
-  <div class="reveal-wrap">
-    <div class="scene" id="scene">
-      <div class="scene-in" id="sceneIn">
-        <img class="bgimg" src="assets/hero.webp" width="2000" height="1356" alt="" fetchpriority="high">
-        <div class="halo-ring" id="ring" aria-hidden="true"></div>
-        <div class="bigtxt" id="bigtxt" aria-hidden="true"><span class="bt" id="bt"><span class="l" style="--i:0">A</span><span class="l" style="--i:1">U</span><span class="l" style="--i:2">T</span><span class="l" style="--i:3">O</span><span class="l" style="--i:4">&nbsp;</span><span class="l" style="--i:5">E</span><span class="l" style="--i:6">C</span><span class="l" style="--i:7">L</span><span class="l" style="--i:8">I</span><span class="l" style="--i:9">P</span><span class="l" style="--i:10">S</span><span class="l" style="--i:11">E</span></span></div>
-        <img class="fgimg" src="assets/car-fg.webp" width="2000" height="1356" alt="Mercedes-Benz Classe A AMG Line preto, vista lateral" fetchpriority="high">
-      </div>
-    </div>
-  </div>
+  <canvas id="eclipseCv" aria-hidden="true"></canvas>
+  <div class="swoosh-wrap" id="swoosh" aria-hidden="true"><img class="swoosh" src="assets/swoosh.webp" width="1116" height="140" alt=""></div>
+  <div class="bigtxt" id="bigtxt"><span class="bt" id="bt" aria-hidden="true"><span class="l" style="--i:0">A</span><span class="l" style="--i:1">U</span><span class="l" style="--i:2">T</span><span class="l" style="--i:3">O</span><span class="l" style="--i:4">&nbsp;</span><span class="l" style="--i:5">E</span><span class="l" style="--i:6">C</span><span class="l" style="--i:7">L</span><span class="l" style="--i:8">I</span><span class="l" style="--i:9">P</span><span class="l" style="--i:10">S</span><span class="l" style="--i:11">E</span></span></div>
   <div class="hero-shade" aria-hidden="true"></div>
   <div id="totality" aria-hidden="true"></div>
   <div class="scroll-cue fade d3">Scroll</div>
   <div class="hero-top" id="heroTop"><p class="eyebrow fade d1">Vila Franca de Xira · Desde 1996</p></div>
   <div class="hero-foot" id="heroFoot">
     <div>
-      <h1 aria-label="O carro certo, sem sombras.">
+      <h1 aria-label="Auto Eclipse. O carro certo, sem sombras.">
         <span class="line"><span>O carro certo,</span></span>
         <span class="line"><span>sem <em>sombras.</em></span></span>
       </h1>
@@ -410,7 +394,7 @@ body::after{inset:-30%;animation:grain 1.2s steps(6) infinite}
       <article class="card reveal" data-fuel="Gasóleo" data-name="BMW 216 Active Tourer d Line Sport" data-year="Set. 2016" data-km="199 900 km" data-gear="Manual" data-power="116 Cv" data-price="10 800 €" style="--c1:#4b5663"><div class="pic"><span class="mark" aria-hidden="true">BMW</span><span class="ph">Foto em breve</span></div><div class="info"><h3><button class="stretch" type="button" aria-label="Ver detalhes: BMW 216 Active Tourer d Line Sport">BMW 216 Active Tourer d Line Sport</button></h3><div class="specs"><span>Set. 2016</span><span>199 900 km</span><span>Gasóleo</span><span>Manual</span></div><div class="price-row"><span class="price">10 800 €</span><span class="arrow"><svg><use href="#arr"/></svg></span></div></div></article>
       <article class="card reveal" data-fuel="Gasóleo" data-name="Jaguar F-Pace 2.0 i4D R-Sport AWD" data-year="Abr. 2017" data-km="144 000 km" data-gear="Automática" data-power="180 Cv" data-price="23 900 €" style="--c1:#d9d5cb"><div class="pic"><span class="mark" aria-hidden="true">Jaguar</span><span class="ph">Foto em breve</span></div><div class="info"><h3><button class="stretch" type="button" aria-label="Ver detalhes: Jaguar F-Pace 2.0 i4D R-Sport AWD">Jaguar F-Pace 2.0 i4D R-Sport AWD</button></h3><div class="specs"><span>Abr. 2017</span><span>144 000 km</span><span>Gasóleo</span><span>Automática</span></div><div class="price-row"><span class="price">23 900 €</span><span class="arrow"><svg><use href="#arr"/></svg></span></div></div></article>
       <article class="card reveal" data-fuel="Gasóleo" data-name="Jaguar XE R-Sport" data-year="Mai. 2017" data-km="138 000 km" data-gear="Automática" data-power="180 Cv" data-price="22 500 €" style="--c1:#c9ccd1"><div class="pic"><span class="mark" aria-hidden="true">Jaguar</span><span class="ph">Foto em breve</span></div><div class="info"><h3><button class="stretch" type="button" aria-label="Ver detalhes: Jaguar XE R-Sport">Jaguar XE R-Sport</button></h3><div class="specs"><span>Mai. 2017</span><span>138 000 km</span><span>Gasóleo</span><span>Automática</span></div><div class="price-row"><span class="price">22 500 €</span><span class="arrow"><svg><use href="#arr"/></svg></span></div></div></article>
-      <article class="card reveal" data-fuel="Híbrido" data-name="Mercedes-Benz A 250 e AMG Line" data-year="Out. 2022" data-km="98 000 km" data-gear="" data-power="" data-price="28 800 €" style="--c1:#17171a"><div class="pic"><span class="tag">Híbrido</span><img class="photo" src="assets/studio.webp" alt="Mercedes-Benz A 250 e AMG Line" loading="lazy"></div><div class="info"><h3><button class="stretch" type="button" aria-label="Ver detalhes: Mercedes-Benz A 250 e AMG Line">Mercedes-Benz A 250 e AMG Line</button></h3><div class="specs"><span>Out. 2022</span><span>98 000 km</span><span>Híbrido</span></div><div class="price-row"><span class="price">28 800 €</span><span class="arrow"><svg><use href="#arr"/></svg></span></div></div></article>
+      <article class="card reveal" data-fuel="Híbrido" data-name="Mercedes-Benz A 250 e AMG Line" data-year="Out. 2022" data-km="98 000 km" data-gear="" data-power="" data-price="28 800 €" style="--c1:#17171a"><div class="pic"><span class="tag">Híbrido</span><img class="photo" src="assets/mercedes.webp" alt="Mercedes-Benz A 250 e AMG Line" loading="lazy"></div><div class="info"><h3><button class="stretch" type="button" aria-label="Ver detalhes: Mercedes-Benz A 250 e AMG Line">Mercedes-Benz A 250 e AMG Line</button></h3><div class="specs"><span>Out. 2022</span><span>98 000 km</span><span>Híbrido</span></div><div class="price-row"><span class="price">28 800 €</span><span class="arrow"><svg><use href="#arr"/></svg></span></div></div></article>
       <article class="card reveal" data-fuel="Gasolina" data-name="Peugeot 2008 1.2 PureTech Active Pack" data-year="Abr. 2023" data-km="60 000 km" data-gear="" data-power="" data-price="18 900 €" style="--c1:#7a1f26"><div class="pic"><span class="mark" aria-hidden="true">Peugeot</span><span class="ph">Foto em breve</span></div><div class="info"><h3><button class="stretch" type="button" aria-label="Ver detalhes: Peugeot 2008 1.2 PureTech Active Pack">Peugeot 2008 1.2 PureTech Active Pack</button></h3><div class="specs"><span>Abr. 2023</span><span>60 000 km</span><span>Gasolina</span></div><div class="price-row"><span class="price">18 900 €</span><span class="arrow"><svg><use href="#arr"/></svg></span></div></div></article>
     </div>
   </div>
@@ -533,6 +517,8 @@ body::after{inset:-30%;animation:grain 1.2s steps(6) infinite}
   $('#yr').textContent = new Date().getFullYear();
   const hasGsap = typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined' && !reduce;
   let lenis = null;
+  let heroGo = () => {};
+  const E = { intro: 0, p: 0 };
   if (hasGsap) {
     gsap.registerPlugin(ScrollTrigger);
     if (typeof Lenis !== 'undefined') {
@@ -557,6 +543,7 @@ body::after{inset:-30%;animation:grain 1.2s steps(6) infinite}
     document.body.classList.add('ready');
     if (lenis) lenis.start();
     if (hasGsap) ScrollTrigger.refresh();
+    heroGo();
     setTimeout(() => loader.remove(), 1600);
   })(t0);
 
@@ -591,26 +578,93 @@ body::after{inset:-30%;animation:grain 1.2s steps(6) infinite}
   $$('.reveal').forEach(el => io.observe(el));
 
 
+
+  /* =============== ECLIPSE (canvas) =============== */
+  (function eclipse() {
+    const cv = $('#eclipseCv'), ctx = cv.getContext('2d');
+    let W = 0, H = 0, dpr = 1, cx = 0, cy = 0, R = 0, mx = 0, my = 0, tx = 0, ty = 0;
+    const parts = Array.from({ length: 90 }, () => ({ x: Math.random(), y: Math.random(), r: .4 + Math.random() * 1.4, s: .02 + Math.random() * .05, ph: Math.random() * 6.28 }));
+    function size() {
+      dpr = Math.min(devicePixelRatio || 1, 2); W = cv.clientWidth; H = cv.clientHeight;
+      cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      cx = W / 2; cy = H * .5; R = Math.min(H * .3, W * .34);
+    }
+    size(); addEventListener('resize', size);
+    if (fine && !reduce) addEventListener('pointermove', e => { tx = (e.clientX / innerWidth - .5); ty = (e.clientY / innerHeight - .5); });
+    const noise = (a, t) => Math.sin(a * 3 + t * .5) * .5 + Math.sin(a * 7 - t * .3) * .3 + Math.sin(a * 13 + t * .9) * .2;
+    function draw(now) {
+      const t = now / 1000; mx += (tx - mx) * .04; my += (ty - my) * .04;
+      const x0 = cx + mx * 26, y0 = cy + my * 18, p = E.p, ei = E.intro;
+      const Rr = R * (1 + p * .18);
+      const off = Rr * (1.75 * (1 - ei) + .26 * ei) * (1 - p);        // distância da lua ao sol
+      const cover = 1 - Math.min(1, off / (Rr * 1.75));                // 0 = sol livre · 1 = totalidade
+      ctx.globalCompositeOperation = 'source-over'; ctx.fillStyle = '#050506'; ctx.fillRect(0, 0, W, H);
+      ctx.globalCompositeOperation = 'lighter';
+      // brilho ambiente
+      let g = ctx.createRadialGradient(x0, y0, Rr * .6, x0, y0, Rr * 3.4);
+      g.addColorStop(0, `rgba(255,190,40,${.10 + .22 * (1 - cover * .4)})`); g.addColorStop(1, 'rgba(255,190,40,0)');
+      ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+      // raios da corona
+      const nr = 150, ca = .16 + .34 * cover + .1 * ei;
+      ctx.lineCap = 'round';
+      for (let i = 0; i < nr; i++) {
+        const a = i / nr * Math.PI * 2, n = noise(a, t), L = Rr * (1.08 + .12 + (.5 + .5 * n) * (.5 + 1.5 * cover) * (.7 + .3 * Math.sin(i * 1.7)));
+        const c = Math.cos(a), s2 = Math.sin(a);
+        ctx.strokeStyle = `rgba(255,196,64,${ca * (.5 + .5 * n)})`; ctx.lineWidth = 1.2;
+        ctx.beginPath(); ctx.moveTo(x0 + c * Rr * .98, y0 + s2 * Rr * .98); ctx.lineTo(x0 + c * L, y0 + s2 * L); ctx.stroke();
+        if (i % 3 === 0) { ctx.strokeStyle = `rgba(255,236,170,${ca * .9})`; ctx.lineWidth = .8; ctx.beginPath(); ctx.moveTo(x0 + c * Rr, y0 + s2 * Rr); ctx.lineTo(x0 + c * (Rr + (L - Rr) * .55), y0 + s2 * (Rr + (L - Rr) * .55)); ctx.stroke(); }
+      }
+      // sol
+      g = ctx.createRadialGradient(x0, y0, Rr * .1, x0, y0, Rr);
+      g.addColorStop(0, '#fff3c4'); g.addColorStop(.7, '#ffcc00'); g.addColorStop(1, '#ff9d00');
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x0, y0, Rr, 0, 6.2832); ctx.fill();
+      // lua
+      ctx.globalCompositeOperation = 'source-over';
+      const mxp = x0 + off, myp = y0 - off * .2;
+      ctx.save(); ctx.shadowColor = 'rgba(0,0,0,.9)'; ctx.shadowBlur = 40; ctx.fillStyle = '#000';
+      ctx.beginPath(); ctx.arc(mxp, myp, Rr * 1.015, 0, 6.2832); ctx.fill(); ctx.restore();
+      // anel de diamante (quase totalidade)
+      const dg = Math.max(0, Math.min(1, (cover - .72) / .2)) * (1 - Math.max(0, p - .6) * 2.2);
+      if (dg > 0) {
+        const ang = -Math.PI * .72 + Math.sin(t * .3) * .05, gx = x0 + Math.cos(ang) * Rr, gy = y0 + Math.sin(ang) * Rr;
+        ctx.globalCompositeOperation = 'lighter';
+        const gg = ctx.createRadialGradient(gx, gy, 0, gx, gy, Rr * .5);
+        gg.addColorStop(0, `rgba(255,255,255,${.95 * dg})`); gg.addColorStop(.12, `rgba(255,236,160,${.6 * dg})`); gg.addColorStop(1, 'rgba(255,200,60,0)');
+        ctx.fillStyle = gg; ctx.beginPath(); ctx.arc(gx, gy, Rr * .5, 0, 6.2832); ctx.fill();
+      }
+      // pó em suspensão
+      ctx.globalCompositeOperation = 'lighter';
+      parts.forEach(q => {
+        const y = ((q.y - t * q.s) % 1 + 1) % 1, tw = .5 + .5 * Math.sin(t * 1.3 + q.ph);
+        ctx.fillStyle = `rgba(255,214,120,${.1 + .25 * tw})`; ctx.beginPath(); ctx.arc(q.x * W + mx * 30 * q.r, y * H, q.r, 0, 6.2832); ctx.fill();
+      });
+      ctx.globalCompositeOperation = 'source-over';
+    }
+    if (reduce) { E.intro = 1; E.p = .7; draw(2000); addEventListener('resize', () => draw(2000)); }
+    else { (function loop(now) { draw(now); requestAnimationFrame(loop); })(performance.now()); }
+    heroGo = () => { if (!reduce && hasGsap) gsap.to(E, { intro: 1, duration: 3.4, ease: 'power3.inOut', delay: .2 }); else E.intro = 1; };
+  })();
+
   /* =============== GSAP: coreografia =============== */
   if (hasGsap) {
-    /* hero: scroll fixa a cena e o eclipse acaba em totalidade */
+    /* hero: o scroll fixa a cena, a lua cobre o sol e fica totalidade */
     const tl = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: '.hero', start: 'top top', end: '+=150%', scrub: .8, pin: true, anticipatePin: 1 } });
-    tl.to('#scene', { scale: 1.5, y: '7vh', x: '-3vw', duration: 1 }, 0)
-      .to('#bigtxt', { x: '-30vw', duration: 1 }, 0)
+    tl.to(E, { p: 1, duration: .8 }, 0)
+      .to('#swoosh', { x: '-58vw', duration: 1 }, 0)
+      .to('#bigtxt', { x: '-22vw', scale: 1.06, duration: 1 }, 0)
       .to('#heroFoot', { opacity: 0, y: -50, ease: 'power1.in', duration: .3 }, .04)
       .to('#heroTop', { opacity: 0, y: -30, ease: 'power1.in', duration: .25 }, 0)
       .to('.scroll-cue', { opacity: 0, duration: .08 }, 0)
-      .to('#ring', { scale: 2.5, ease: 'power2.in', duration: .65 }, .2)
-      .set('#totality', { opacity: 1 }, .45)
-      .to('#totality', { '--r': '150%', ease: 'power2.in', duration: .55 }, .45);
+      .set('#totality', { opacity: 1 }, .55)
+      .to('#totality', { '--r': '150%', ease: 'power2.in', duration: .45 }, .55);
 
-    /* paralaxe de profundidade com o rato (fundo/carro vs texto) */
+    /* paralaxe com o rato */
     if (fine) {
-      const qx = gsap.quickTo('#sceneIn', 'x', { duration: 1.4, ease: 'power3' }), qy = gsap.quickTo('#sceneIn', 'y', { duration: 1.4, ease: 'power3' });
+      const sx = gsap.quickTo('#swoosh', 'y', { duration: 1.4, ease: 'power3' });
       const bx = gsap.quickTo('#bt', 'x', { duration: 1.6, ease: 'power3' });
       addEventListener('pointermove', e => {
         const nx = e.clientX / innerWidth - .5, ny = e.clientY / innerHeight - .5;
-        qx(nx * -14); qy(ny * -8); bx(nx * 34);
+        sx(ny * -26); bx(nx * -30);
       });
     }
 
