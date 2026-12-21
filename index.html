@@ -356,7 +356,6 @@ body::after{inset:-30%;animation:grain 1.2s steps(6) infinite}
   <div class="hero-shade" aria-hidden="true"></div>
   <div id="totality" aria-hidden="true"></div>
   <div class="scroll-cue fade d3">Scroll</div>
-  <div class="hero-top" id="heroTop"><p class="eyebrow fade d1">Vila Franca de Xira · Desde 1996</p></div>
   <div class="hero-foot" id="heroFoot">
     <div>
       <h1 aria-label="Auto Eclipse. O carro certo, sem sombras.">
@@ -655,7 +654,6 @@ body::after{inset:-30%;animation:grain 1.2s steps(6) infinite}
       .to('#swoosh', { x: '-58vw', duration: 1 }, 0)
       .to('#bigtxt', { x: '-22vw', scale: 1.06, duration: 1 }, 0)
       .to('#heroFoot', { opacity: 0, y: -50, ease: 'power1.in', duration: .3 }, .04)
-      .to('#heroTop', { opacity: 0, y: -30, ease: 'power1.in', duration: .25 }, 0)
       .to('.scroll-cue', { opacity: 0, duration: .08 }, 0)
       .set('#totality', { opacity: 1 }, .55)
       .to('#totality', { '--r': '150%', ease: 'power2.in', duration: .45 }, .55);
