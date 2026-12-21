@@ -307,3 +307,7 @@ body::after{inset:-30%;animation:grain 1.2s steps(6) infinite}
   .reveal,.fade,.line>span{opacity:1;transform:none}
   html{scroll-behavior:auto}
 }
+
+.more-wrap{text-align:center;margin-top:40px}
+.card.off{display:none}
+[hidden]{display:none!important}

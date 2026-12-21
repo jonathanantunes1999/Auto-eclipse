@@ -13,10 +13,11 @@
 .back{display:inline-flex;align-items:center;gap:10px;color:var(--mut);font-size:14px;margin-bottom:28px;transition:color .3s}
 .back svg{width:16px;height:16px;transform:rotate(180deg);transition:transform .4s var(--ease)}
 .back:hover{color:var(--gold)}.back:hover svg{transform:rotate(180deg) translateX(4px)}
+.top>*{min-width:0}
 .top{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(24px,3.2vw,52px);align-items:start}
 
 /* galeria */
-.gal-main{position:relative;aspect-ratio:4/3;border-radius:24px;overflow:hidden;background:radial-gradient(110% 80% at 50% 105%,#26262b,#0c0c0e);border:1px solid var(--line);cursor:zoom-in}
+.gal-main{position:relative;aspect-ratio:5/4;border-radius:24px;overflow:hidden;background:radial-gradient(110% 80% at 50% 105%,#26262b,#0c0c0e);border:1px solid var(--line);cursor:zoom-in}
 .gal-main img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .35s ease,transform 1.2s var(--ease)}
 .gal-main:hover img{transform:scale(1.03)}
 .gal-main.empty{cursor:default;display:grid;place-items:center;text-align:center;padding:30px}
@@ -61,7 +62,7 @@
 .util svg{width:16px;height:16px}
 
 /* mais características */
-.extra{display:grid;grid-template-columns:repeat(4,1fr);margin:clamp(40px,6vw,80px) 0 0;border-top:1px solid var(--line)}
+.extra{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));margin:clamp(40px,6vw,80px) 0 0;border-top:1px solid var(--line)}
 .extra div{padding:24px 16px 0 0}
 .extra dt{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut);margin-bottom:6px}
 .extra dd{font-size:20px;letter-spacing:-.02em}
@@ -260,7 +261,7 @@ dialog[open]{animation:pop .6s var(--ease)}
     ['Transmissão', c.gear], ['Cilindrada', c.cc], ['Lugares', c.seats], ['Portas', c.doors],
     ['Cor', c.paint], ['Segmento', c.segment], ['Estado', c.condition], ['Garantia', c.warranty]
   ].filter(r => r[1]);
-  const extras = [['Autonomia WLTP', c.wltp], ['Stand', c.stand], ['Portagem', c.toll], ['2ª Chave', c.key2]].filter(r => r[1]);
+  const extras = [['Autonomia WLTP', c.wltp], ['Consumo misto', c.consumption], ['CO₂', c.co2], ['Stand', c.stand], ['Portagem', c.toll], ['2ª Chave', c.key2]].filter(r => r[1]);
   const groups = Object.entries(c.equipment || {});
   const mark = c.brand === 'Mercedes-Benz' ? 'Mercedes' : c.brand;
 
@@ -293,6 +294,8 @@ dialog[open]{animation:pop .6s var(--ease)}
       </aside>
     </section>
     ${extras.length ? `<dl class="extra reveal">${extras.map(([a, b]) => `<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>` : ''}
+    ${c.desc ? `<section class="eq reveal"><h2>Observações</h2><p style="color:var(--mut);max-width:70ch;white-space:pre-line">${esc(c.desc)}</p></section>` : ''}
+    ${c.video ? `<p class="reveal" style="margin-top:28px"><a class="btn ghost" href="${esc(c.video)}" target="_blank" rel="noopener">Ver vídeo da viatura</a></p>` : ''}
     ${groups.length ? groups.map(([g, items], gi) => `
       <section class="eq reveal"><h2>${esc(g)}</h2><ul data-eq="${gi}">${items.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
       ${items.length > 8 ? `<button class="btn ghost more-eq" type="button" data-more="${gi}">Ver mais equipamento</button>` : ''}</section>`).join('')
@@ -303,7 +306,7 @@ dialog[open]{animation:pop .6s var(--ease)}
     </section>`;
 
   /* outras viaturas */
-  const others = CARS.filter(x => x.id !== c.id).slice(0, 3);
+  const at = CARS.findIndex(x => x.id === c.id), others = [1, 2, 3].map(k => CARS[(at + k) % CARS.length]).filter(x => x.id !== c.id);
   $('#relGrid').innerHTML = others.map(window.carCard).join('');
 
   /* equipamento: mostrar 8 e expandir */

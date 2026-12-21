@@ -72,16 +72,18 @@
   <div class="wrap">
     <div class="sec-head">
       <h2 class="reveal">Em stock <em>agora.</em></h2>
-      <p class="reveal">Alguns dos carros que temos agora no stand. Preços e disponibilidade confirmados por nós.</p>
+      <p class="reveal">As viaturas que temos agora no stand, com fotografias e ficha completa.</p>
     </div>
     <div class="filters reveal" role="group" aria-label="Filtrar viaturas">
       <button class="chip" aria-pressed="true" data-f="all">Todas</button>
       <button class="chip" aria-pressed="false" data-f="Gasóleo">Gasóleo</button>
       <button class="chip" aria-pressed="false" data-f="Gasolina">Gasolina</button>
       <button class="chip" aria-pressed="false" data-f="Híbrido">Híbrido</button>
+      <button class="chip" aria-pressed="false" data-f="Elétrico">Elétrico</button>
     </div>
     <div class="grid" id="grid">
     </div>
+    <p class="more-wrap"><button class="btn ghost" id="moreCars" type="button" hidden data-mag>Ver todas as viaturas</button></p>
   </div>
 </section>
 
@@ -99,9 +101,9 @@
       <p class="reveal">Do carro novo para si ao carro que já tem. Tratamos de tudo no mesmo sítio.</p>
     </div>
     <div class="svc">
-      <a class="svc-i reveal" href="#contacto" data-svc="Quero marcar um serviço de oficina"><span>01</span><h3>Serviços de oficina</h3><p>Manutenção e reparação com quem conhece o seu carro.</p><i class="arrow"><svg><use href="#arr"/></svg></i></a>
+      <a class="svc-i reveal" href="#contacto" data-svc="Quero marcar um serviço de oficina"><span>01</span><h3>Serviços de oficina</h3><p>Oficina própria, manutenção, pneus e jantes. Lavagem self-service 24h.</p><i class="arrow"><svg><use href="#arr"/></svg></i></a>
       <a class="svc-i reveal" href="#contacto" data-svc="Quero falar com a consultoria automóvel"><span>02</span><h3>Consultoria automóvel</h3><p>Ajudamos a escolher o carro certo para o seu uso e orçamento.</p><i class="arrow"><svg><use href="#arr"/></svg></i></a>
-      <a class="svc-i reveal" href="#simulador" data-svc="Quero uma simulação de crédito"><span>03</span><h3>Intermediação de crédito</h3><p>Tratamos do financiamento por si, sem andar de banco em banco.</p><i class="arrow"><svg><use href="#arr"/></svg></i></a>
+      <a class="svc-i reveal" href="#simulador" data-svc="Quero uma simulação de crédito"><span>03</span><h3>Intermediação de crédito</h3><p>Pagamento até 120 meses, com ou sem entrada. Tratamos de tudo por si.</p><i class="arrow"><svg><use href="#arr"/></svg></i></a>
       <a class="svc-i reveal" href="#contacto" data-svc="Quero avaliar a minha retoma"><span>04</span><h3>Compramos o seu carro</h3><p>Avaliamos o seu carro e fazemos-lhe uma proposta.</p><i class="arrow"><svg><use href="#arr"/></svg></i></a>
     </div>
   </div>
@@ -129,7 +131,7 @@
       <div class="ctrls">
         <div class="ctl"><label for="sPreco">Preço da viatura <b id="oPreco"></b></label><input type="range" id="sPreco" min="5000" max="80000" step="500" value="20000"></div>
         <div class="ctl"><label for="sEnt">Entrada <b id="oEnt"></b></label><input type="range" id="sEnt" min="0" max="60" step="5" value="20"></div>
-        <div class="ctl"><label for="sPrazo">Prazo <b id="oPrazo"></b></label><input type="range" id="sPrazo" min="12" max="96" step="6" value="60"></div>
+        <div class="ctl"><label for="sPrazo">Prazo <b id="oPrazo"></b></label><input type="range" id="sPrazo" min="12" max="120" step="6" value="60"></div>
         <p class="fine">Simulação com TAN de exemplo de 7,9%. Não inclui seguros nem comissões. A proposta final depende da análise da instituição financeira.</p>
       </div>
       <div class="res" aria-live="polite">
@@ -158,7 +160,7 @@
         <div><small>Auto Eclipse</small>Rua Joaquim Pedro Monteiro n.º 26<br>2600-162 Vila Franca de Xira<br><a href="tel:+351263283102">263 283 102</a> · <a href="tel:+351966097081">966 097 081</a></div>
         <div><small>Auto Eclipse e Oficina</small>Rua Gago Coutinho n.º 42<br>2600-017 Vila Franca de Xira<br><a href="tel:+351263299153">263 299 153</a> · <a href="tel:+351969196725">969 196 725</a></div>
         <div><small>Email</small><a href="mailto:geral@autoeclipse.pt">geral@autoeclipse.pt</a></div>
-        <div><small>Horário</small>Seg–Sex a partir das 09:00<br>Sáb 09:00–13:00<br><span class="fine">Confirme o horário de fecho por telefone.</span></div>
+        <div><small>Horário</small>Seg–Sex 09:00–13:00 e 15:00–19:00<br>Sáb 09:00–13:00 (stand)<br><span class="fine">Domingo por marcação.</span></div>
       </div>
     </div>
   </div>
@@ -413,12 +415,27 @@
     b.addEventListener('pointerleave', () => b.style.transform = '');
   });
 
-  /* filtros */
+  /* filtros + "ver todas" */
+  const LIMIT = 9; let filt = 'all', showAll = false;
+  const cardsAll = $$('.card'), moreBtn = $('#moreCars');
+  function applyFilter() {
+    let n = 0, total = 0;
+    cardsAll.forEach(c => {
+      const ok = filt === 'all' || c.dataset.fuel === filt; if (ok) total++;
+      const hide = !ok || (filt === 'all' && !showAll && n >= LIMIT);
+      if (ok && !hide) n++;
+      c.classList.toggle('off', hide);
+    });
+    moreBtn.hidden = !(filt === 'all' && !showAll && total > LIMIT);
+    moreBtn.textContent = 'Ver as ' + total + ' viaturas';
+    if (window.ScrollTrigger) ScrollTrigger.refresh();
+  }
   $$('.chip').forEach(ch => ch.addEventListener('click', () => {
     $$('.chip').forEach(c => c.setAttribute('aria-pressed', c === ch));
-    const f = ch.dataset.f;
-    $$('.card').forEach(c => c.classList.toggle('off', f !== 'all' && c.dataset.fuel !== f));
+    filt = ch.dataset.f; applyFilter();
   }));
+  moreBtn.addEventListener('click', () => { showAll = true; applyFilter(); });
+  applyFilter();
 
   /* manifesto: palavras acendem com o scroll */
   const big = $('#big'), gold = big.dataset.gold.split(',');
