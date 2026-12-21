@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Viatura — Auto Eclipse</title>
+<meta name="description" content="Ficha completa da viatura no Auto Eclipse, stand automóvel em Vila Franca de Xira.">
+<meta name="theme-color" content="#0a0a0b">
+<link rel="icon" href="assets/logo.webp">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.car-wrap{padding:128px var(--pad) clamp(60px,8vw,110px)}
+.back{display:inline-flex;align-items:center;gap:10px;color:var(--mut);font-size:14px;margin-bottom:28px;transition:color .3s}
+.back svg{width:16px;height:16px;transform:rotate(180deg);transition:transform .4s var(--ease)}
+.back:hover{color:var(--gold)}.back:hover svg{transform:rotate(180deg) translateX(4px)}
+.top{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(24px,3.2vw,52px);align-items:start}
+
+/* galeria */
+.gal-main{position:relative;aspect-ratio:4/3;border-radius:24px;overflow:hidden;background:radial-gradient(110% 80% at 50% 105%,#26262b,#0c0c0e);border:1px solid var(--line);cursor:zoom-in}
+.gal-main img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .35s ease,transform 1.2s var(--ease)}
+.gal-main:hover img{transform:scale(1.03)}
+.gal-main.empty{cursor:default;display:grid;place-items:center;text-align:center;padding:30px}
+.gal-main.empty .mark{display:block;font-size:clamp(54px,8vw,120px);font-weight:700;letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.28);line-height:1}
+.gal-main.empty p{margin-top:18px;color:var(--mut);font-size:14px}
+.gal-count{position:absolute;left:18px;bottom:18px;z-index:2;font-size:12px;letter-spacing:.2em;padding:8px 14px;border-radius:99px;background:rgba(0,0,0,.6);border:1px solid var(--line);backdrop-filter:blur(8px)}
+.gal-exp{position:absolute;right:16px;top:16px;z-index:2;width:44px;height:44px;border-radius:50%;background:rgba(0,0,0,.6);border:1px solid var(--line);display:grid;place-items:center;color:var(--txt);transition:all .3s}
+.gal-exp:hover{border-color:var(--gold);color:var(--gold)}
+.gal-exp svg{width:18px;height:18px}
+.nav-a{position:absolute;top:50%;z-index:2;width:48px;height:48px;margin-top:-24px;border-radius:50%;background:rgba(0,0,0,.6);border:1px solid var(--line);color:var(--txt);display:grid;place-items:center;cursor:pointer;transition:all .3s;backdrop-filter:blur(8px)}
+.nav-a:hover{background:var(--gold);border-color:var(--gold);color:#000}
+.nav-a svg{width:18px;height:18px}
+.nav-a.prev{left:16px}.nav-a.prev svg{transform:rotate(180deg)}.nav-a.next{right:16px}
+.thumbs{display:flex;gap:10px;margin-top:12px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
+.thumbs button{flex:0 0 clamp(78px,9vw,110px);aspect-ratio:4/3;border-radius:12px;overflow:hidden;border:2px solid transparent;opacity:.5;cursor:pointer;background:#111;transition:all .35s}
+.thumbs button:hover{opacity:.85}
+.thumbs button.on{opacity:1;border-color:var(--gold)}
+.thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* ficha */
+.info-card{position:sticky;top:96px;border:1px solid var(--line);border-radius:26px;padding:clamp(24px,3vw,40px);background:var(--bg2)}
+.info-card .kick{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);margin-bottom:14px;display:flex;gap:12px;align-items:center}
+.info-card .kick::before{content:"";width:28px;height:1px;background:var(--gold)}
+.info-card h1{font-size:clamp(34px,4.2vw,58px);line-height:.98;letter-spacing:-.045em;font-weight:600}
+.info-card h1 em{font-style:normal;color:var(--gold)}
+.info-card .ver{color:var(--mut);margin-top:8px;font-size:17px}
+.pr{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin:26px 0 8px;padding-top:24px;border-top:1px solid var(--line)}
+.pr small{font-size:11px;letter-spacing:.25em;text-transform:uppercase;color:var(--mut)}
+.pr b{font-size:clamp(38px,4.4vw,60px);letter-spacing:-.05em;font-weight:600;line-height:1;font-variant-numeric:tabular-nums}
+.pr b i{font-style:normal;color:var(--gold);font-size:.55em;margin-left:4px;letter-spacing:0}
+.spec{display:grid;grid-template-columns:1fr 1fr;margin-top:18px}
+.spec div{padding:14px 12px 14px 0;border-top:1px solid var(--line)}
+.spec div:nth-child(even){padding-left:16px;border-left:1px solid var(--line)}
+.spec dt{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut);margin-bottom:4px}
+.spec dd{font-size:16px;font-weight:500}
+.cta-r{display:grid;gap:10px;margin-top:22px}
+.cta-r .btn{justify-content:center}
+.util{display:flex;gap:22px;margin-top:20px;flex-wrap:wrap}
+.util button{background:none;border:0;color:var(--mut);font:inherit;font-size:13px;letter-spacing:.06em;cursor:pointer;display:inline-flex;gap:8px;align-items:center;transition:color .3s}
+.util button:hover{color:var(--gold)}
+.util svg{width:16px;height:16px}
+
+/* mais características */
+.extra{display:grid;grid-template-columns:repeat(4,1fr);margin:clamp(40px,6vw,80px) 0 0;border-top:1px solid var(--line)}
+.extra div{padding:24px 16px 0 0}
+.extra dt{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut);margin-bottom:6px}
+.extra dd{font-size:20px;letter-spacing:-.02em}
+
+/* equipamento */
+.eq{margin-top:clamp(44px,6vw,80px)}
+.eq h2{font-size:clamp(26px,3vw,40px);letter-spacing:-.035em;font-weight:600;max-width:none;margin-bottom:22px;display:flex;gap:14px;align-items:center}
+.eq h2::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--gold);box-shadow:0 0 18px rgba(255,204,0,.7)}
+.eq ul{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-height:var(--mh,none);overflow:hidden;transition:max-height .8s var(--ease)}
+.eq li{display:flex;align-items:center;gap:12px;padding:15px 18px;border-radius:99px;background:var(--bg2);border:1px solid var(--line);font-size:14px;transition:border-color .3s,transform .4s var(--ease)}
+.eq li:hover{border-color:rgba(255,204,0,.45);transform:translateY(-2px)}
+.eq li::before{content:"";flex:0 0 18px;height:18px;border-radius:50%;border:1.5px solid var(--gold);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffcc00' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/70% no-repeat}
+.more-eq{margin-top:20px}
+.noeq{margin-top:clamp(44px,6vw,80px);padding:32px;border:1px dashed var(--line);border-radius:22px;color:var(--mut);display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+
+/* outras viaturas */
+.rel{margin-top:clamp(60px,8vw,120px)}
+.rel h2{font-size:clamp(30px,4vw,56px);margin-bottom:34px;max-width:none}
+.rel .grid{grid-template-columns:repeat(3,1fr)}
+
+/* barra fixa */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;align-items:center;gap:clamp(16px,3vw,44px);padding:14px var(--pad);background:rgba(10,10,11,.82);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .7s var(--ease)}
+.bar.show{transform:none}
+.bar .nm{font-size:20px;letter-spacing:-.03em;font-weight:600;line-height:1.1}
+.bar .nm span{display:block;font-size:13px;color:var(--mut);font-weight:400;letter-spacing:0}
+.bar .kv{display:flex;gap:28px;font-size:13px;color:var(--mut)}
+.bar .kv b{display:block;color:var(--txt);font-weight:500;font-size:15px}
+.bar .pp{margin-left:auto;font-size:28px;letter-spacing:-.04em;font-weight:600;font-variant-numeric:tabular-nums}
+.bar .btns{display:flex;gap:10px}
+
+/* janelas */
+dialog{border:1px solid var(--line);background:var(--bg2);color:var(--txt);border-radius:26px;padding:0;margin:auto;overflow:auto}
+dialog::backdrop{background:rgba(5,5,6,.78);backdrop-filter:blur(8px)}
+dialog[open]{animation:pop .6s var(--ease)}
+@keyframes pop{from{opacity:0;transform:translateY(30px) scale(.97)}}
+#lb{width:100vw;height:100vh;max-width:none;max-height:none;border:0;border-radius:0;background:rgba(5,5,6,.96);overflow:hidden}
+#lb .stage{position:absolute;inset:60px 80px;display:grid;place-items:center}
+#lb img{max-width:100%;max-height:calc(100vh - 130px);width:auto;height:auto;object-fit:contain;border-radius:12px}
+#lb .x{top:18px;right:18px}
+#lb .nav-a.prev{left:22px}#lb .nav-a.next{right:22px}
+#lb .ct{position:absolute;left:0;right:0;bottom:20px;text-align:center;font-size:12px;letter-spacing:.25em;color:var(--mut)}
+.x{position:absolute;top:14px;right:14px;z-index:3;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:rgba(0,0,0,.5);color:var(--txt);font-size:20px;cursor:pointer;transition:all .3s}
+.x:hover{border-color:var(--gold);color:var(--gold)}
+#ask{width:min(520px,92vw)}
+#ask form{padding:clamp(24px,4vw,38px);display:grid;gap:16px}
+#ask h3{font-size:28px;letter-spacing:-.035em;padding-right:40px}
+#ask p.s{color:var(--mut);font-size:14px;margin-top:-6px}
+.toast{position:fixed;left:50%;bottom:90px;translate:-50% 20px;z-index:120;background:var(--gold);color:#000;font-weight:600;font-size:14px;padding:12px 20px;border-radius:99px;opacity:0;pointer-events:none;transition:all .5s var(--ease)}
+.toast.on{opacity:1;translate:-50% 0}
+
+@media(max-width:1000px){
+  .top{grid-template-columns:1fr}
+  .info-card{position:static}
+  .extra{grid-template-columns:1fr 1fr}
+  .eq ul{grid-template-columns:1fr 1fr}
+  .rel .grid{grid-template-columns:1fr 1fr}
+  .bar .kv{display:none}
+}
+@media(max-width:620px){
+  .car-wrap{padding-top:104px}
+  .eq ul{grid-template-columns:1fr}
+  .rel .grid{grid-template-columns:1fr}
+  .bar .nm span,.bar .btns .ghost{display:none}
+  .bar .pp{font-size:22px}
+  #lb .stage{inset:56px 8px}
+  .nav-a{width:42px;height:42px;margin-top:-21px}
+}
+@media print{
+  body::after,nav,.bar,.cur,.cur-dot,#prog,.util,.cta-r,.thumbs,.gal-exp,.nav-a,.rel,footer,.toast{display:none!important}
+  body{background:#fff;color:#000}
+  .info-card,.eq li,.gal-main{background:#fff!important;border-color:#ccc!important;position:static!important}
+  .top{grid-template-columns:1fr 1fr}
+  .spec dd,.pr b,h1,.extra dd,.eq h2{color:#000!important}
+  .eq ul{max-height:none!important}
+}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="arr" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<nav id="nav" class="scrolled">
+  <a href="index.html" class="brand" aria-label="Auto Eclipse — início"><img src="assets/logo.webp" alt="Auto Eclipse"></a>
+  <div class="links" id="links">
+    <a href="index.html#stock">Viaturas</a>
+    <a href="index.html#sobre">O stand</a>
+    <a href="index.html#servicos">Serviços</a>
+    <a href="index.html#simulador">Simulador</a>
+    <a href="index.html#contacto">Contacto</a>
+  </div>
+  <a href="tel:+351966097081" class="btn nav-cta">Ligar agora</a>
+  <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span></button>
+</nav>
+
+<main class="car-wrap" id="app"></main>
+
+<footer>
+  <img src="assets/logo.webp" alt="Auto Eclipse">
+  <span>© <span id="yr"></span> Auto Eclipse – Comércio Automóvel Lda · NIF 504776541</span>
+</footer>
+
+<div class="bar" id="bar" aria-hidden="true">
+  <div class="nm" id="barName"></div>
+  <div class="kv" id="barKv"></div>
+  <div class="pp" id="barPrice"></div>
+  <div class="btns">
+    <a class="btn" href="tel:+351966097081">Ligar</a>
+    <button class="btn ghost" type="button" data-ask>Mais info</button>
+  </div>
+</div>
+
+<dialog id="lb" aria-label="Galeria de fotografias" data-lenis-prevent>
+  <button class="x" type="button" id="lbClose" aria-label="Fechar">×</button>
+  <button class="nav-a prev" type="button" id="lbPrev" aria-label="Foto anterior"><svg><use href="#arr"/></svg></button>
+  <div class="stage"><img id="lbImg" alt=""></div>
+  <button class="nav-a next" type="button" id="lbNext" aria-label="Foto seguinte"><svg><use href="#arr"/></svg></button>
+  <div class="ct" id="lbCt"></div>
+</dialog>
+
+<dialog id="ask" aria-labelledby="askT" data-lenis-prevent>
+  <button class="x" type="button" id="askClose" aria-label="Fechar">×</button>
+  <form id="askForm" novalidate>
+    <h3 id="askT">Pedir mais informações</h3>
+    <p class="s" id="askCar"></p>
+    <div class="f"><input id="aNome" placeholder=" " required autocomplete="name"><label for="aNome">Nome</label></div>
+    <div class="f"><input id="aTel" type="tel" placeholder=" " required autocomplete="tel"><label for="aTel">Telemóvel</label></div>
+    <div class="f"><textarea id="aMsg" placeholder=" "></textarea><label for="aMsg">Mensagem (opcional)</label></div>
+    <button class="btn" type="submit">Enviar pedido <svg><use href="#arr"/></svg></button>
+    <p class="ok" id="aOk" role="status">Recebido. Entramos em contacto em breve.</p>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" role="status"></div>
+<div class="cur" id="cur" aria-hidden="true"></div><div class="cur-dot" id="curDot" aria-hidden="true"></div>
+
+<script src="assets/cars.js"></script>
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/vendor/ScrollTrigger.min.js"></script>
+<script src="assets/vendor/lenis.min.js"></script>
+<script>
+(() => {
+  const $ = (s, c = document) => c.querySelector(s), $$ = (s, c = document) => [...c.querySelectorAll(s)];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
+  const hasGsap = typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined' && !reduce;
+  $('#yr').textContent = new Date().getFullYear();
+  document.body.classList.add('ready');
+
+  const CARS = window.CARS || [];
+  const id = new URLSearchParams(location.search).get('id');
+  const c = CARS.find(x => x.id === id);
+  const app = $('#app');
+  const esc = t => String(t).replace(/[&<>"]/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[m]));
+
+  /* smooth scroll */
+  let lenis = null;
+  if (hasGsap && typeof Lenis !== 'undefined') {
+    gsap.registerPlugin(ScrollTrigger);
+    lenis = new Lenis({ duration: 1.1, smoothWheel: true });
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add(t => lenis.raf(t * 1000));
+    gsap.ticker.lagSmoothing(0);
+  }
+
+  /* menu / navegação */
+  const nav = $('#nav'), burger = $('#burger'); let lastY = 0;
+  addEventListener('scroll', () => {
+    const y = scrollY;
+    nav.classList.toggle('hide', y > lastY && y > 500 && !document.body.classList.contains('menu-open'));
+    lastY = y;
+    $('#prog').style.transform = `scaleX(${y / Math.max(1, document.documentElement.scrollHeight - innerHeight)})`;
+  }, { passive: true });
+  burger.addEventListener('click', () => {
+    const o = document.body.classList.toggle('menu-open');
+    burger.setAttribute('aria-expanded', o);
+    if (lenis) o ? lenis.stop() : lenis.start();
+  });
+
+  if (!c) {
+    document.title = 'Viatura não encontrada — Auto Eclipse';
+    app.innerHTML = '<a class="back" href="index.html#stock"><svg><use href="#arr"/></svg>Voltar às viaturas</a><h1 style="font-size:clamp(34px,5vw,64px);letter-spacing:-.04em">Esta viatura já não está disponível.</h1><p style="color:var(--mut);margin:16px 0 28px">Pode ter sido vendida. Veja as que temos agora.</p><a class="btn" href="index.html#stock">Ver viaturas</a>';
+    return;
+  }
+
+  /* ---------- dados ---------- */
+  const name = c.brand + ' ' + c.model;
+  const full = name + (c.version ? ' ' + c.version : '');
+  const photos = c.photos || [];
+  document.title = full + ' — Auto Eclipse';
+  const priceParts = c.price.replace(/\s*€/, '');
+  const specs = [
+    ['Registo', c.year], ['Quilómetros', c.km && c.km + ' km'], ['Combustível', c.fuel], ['Potência', c.power],
+    ['Transmissão', c.gear], ['Cilindrada', c.cc], ['Lugares', c.seats], ['Portas', c.doors],
+    ['Cor', c.paint], ['Segmento', c.segment], ['Estado', c.condition], ['Garantia', c.warranty]
+  ].filter(r => r[1]);
+  const extras = [['Autonomia WLTP', c.wltp], ['Stand', c.stand], ['Portagem', c.toll], ['2ª Chave', c.key2]].filter(r => r[1]);
+  const groups = Object.entries(c.equipment || {});
+  const mark = c.brand === 'Mercedes-Benz' ? 'Mercedes' : c.brand;
+
+  const gal = photos.length
+    ? `<div class="gal-main" id="galMain" tabindex="0" role="button" aria-label="Ampliar fotografia"><img id="galImg" src="${photos[0]}" alt="${esc(full)}" fetchpriority="high">
+        ${photos.length > 1 ? '<button class="nav-a prev" type="button" id="gPrev" aria-label="Foto anterior"><svg><use href="#arr"/></svg></button><button class="nav-a next" type="button" id="gNext" aria-label="Foto seguinte"><svg><use href="#arr"/></svg></button>' : ''}
+        <span class="gal-exp" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></span>
+        ${photos.length > 1 ? '<span class="gal-count" id="galCt"></span>' : ''}</div>
+       ${photos.length > 1 ? '<div class="thumbs" id="thumbs">' + photos.map((p, i) => `<button type="button" data-i="${i}" aria-label="Foto ${i + 1}"><img src="${p}" alt="" loading="lazy"></button>`).join('') + '</div>' : ''}`
+    : `<div class="gal-main empty"><div><span class="mark" aria-hidden="true">${esc(mark)}</span><p>Fotografias em breve. Peça-nos mais imagens e vídeo desta viatura.</p></div></div>`;
+
+  app.innerHTML = `
+    <a class="back" href="index.html#stock"><svg><use href="#arr"/></svg>Voltar às viaturas</a>
+    <section class="top">
+      <div class="reveal" id="galWrap">${gal}</div>
+      <aside class="info-card reveal" id="infoCard">
+        <p class="kick">${esc(c.tag || 'Disponível agora')}</p>
+        <h1 id="ttl">${esc(c.brand)} <em>${esc(c.model)}</em></h1>
+        ${c.version ? `<p class="ver">${esc(c.version)}</p>` : ''}
+        <div class="pr"><small>Preço</small><b>${esc(priceParts)}<i>€</i></b></div>
+        <dl class="spec">${specs.map(([a, b]) => `<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>
+        <div class="cta-r">
+          <a class="btn" href="tel:+351966097081" data-mag>Ligar ao comercial</a>
+          <button class="btn ghost" type="button" data-ask>Pedir mais informações</button>
+        </div>
+        <div class="util">
+          <button type="button" id="uPrint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2M7 14h10v7H7z"/></svg>Criar PDF / Imprimir</button>
+          <button type="button" id="uShare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>Partilhar</button>
+        </div>
+      </aside>
+    </section>
+    ${extras.length ? `<dl class="extra reveal">${extras.map(([a, b]) => `<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>` : ''}
+    ${groups.length ? groups.map(([g, items], gi) => `
+      <section class="eq reveal"><h2>${esc(g)}</h2><ul data-eq="${gi}">${items.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
+      ${items.length > 8 ? `<button class="btn ghost more-eq" type="button" data-more="${gi}">Ver mais equipamento</button>` : ''}</section>`).join('')
+      : `<div class="noeq reveal"><span>Quer saber o equipamento completo desta viatura? Enviamos-lhe tudo, com fotografias e vídeo.</span><button class="btn" type="button" data-ask>Pedir informações</button></div>`}
+    <section class="rel">
+      <h2 class="reveal">Outras <em>viaturas.</em></h2>
+      <div class="grid" id="relGrid"></div>
+    </section>`;
+
+  /* outras viaturas */
+  const others = CARS.filter(x => x.id !== c.id).slice(0, 3);
+  $('#relGrid').innerHTML = others.map(window.carCard).join('');
+
+  /* equipamento: mostrar 8 e expandir */
+  $$('.eq ul').forEach(ul => {
+    const n = ul.children.length, btn = $(`[data-more="${ul.dataset.eq}"]`);
+    if (!btn) return;
+    const collapsed = () => { const k = ul.children[Math.min(7, n - 1)]; return k.offsetTop + k.offsetHeight - ul.children[0].offsetTop + 2; };
+    ul.style.setProperty('--mh', collapsed() + 'px');
+    btn.addEventListener('click', () => {
+      const open = ul.classList.toggle('open');
+      ul.style.setProperty('--mh', open ? ul.scrollHeight + 'px' : collapsed() + 'px');
+      btn.textContent = open ? 'Ver menos' : 'Ver mais equipamento';
+    });
+  });
+
+  /* ---------- galeria ---------- */
+  let idx = 0;
+  const gi = $('#galImg');
+  function show(i) {
+    idx = (i + photos.length) % photos.length;
+    gi.style.opacity = 0;
+    setTimeout(() => { gi.src = photos[idx]; gi.onload = () => gi.style.opacity = 1; gi.style.opacity = 1; }, 140);
+    $$('#thumbs button').forEach((b, k) => b.classList.toggle('on', k === idx));
+    const ct = $('#galCt'); if (ct) ct.textContent = (idx + 1) + ' / ' + photos.length;
+    const t = $(`#thumbs button[data-i="${idx}"]`); if (t) t.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
+  }
+  const lb = $('#lb');
+  function openLb() { $('#lbImg').src = photos[idx]; $('#lbCt').textContent = photos.length > 1 ? (idx + 1) + ' / ' + photos.length : ''; lb.showModal(); }
+  if (photos.length) {
+    show(0);
+    $('#galMain').addEventListener('click', e => { if (e.target.closest('.nav-a')) return; openLb(); });
+    $('#galMain').addEventListener('keydown', e => { if (e.key === 'Enter') openLb(); });
+    if (photos.length > 1) {
+      $('#gPrev').addEventListener('click', () => show(idx - 1));
+      $('#gNext').addEventListener('click', () => show(idx + 1));
+      $('#thumbs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) show(+b.dataset.i); });
+    } else { $('#lbPrev').style.display = $('#lbNext').style.display = 'none'; }
+    const step = d => { idx = (idx + d + photos.length) % photos.length; $('#lbImg').src = photos[idx]; $('#lbCt').textContent = (idx + 1) + ' / ' + photos.length; show(idx); };
+    $('#lbPrev').addEventListener('click', () => step(-1));
+    $('#lbNext').addEventListener('click', () => step(1));
+    $('#lbClose').addEventListener('click', () => lb.close());
+    lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
+    addEventListener('keydown', e => { if (!lb.open || photos.length < 2) return; if (e.key === 'ArrowLeft') step(-1); if (e.key === 'ArrowRight') step(1); });
+    let sx = null;
+    lb.addEventListener('pointerdown', e => sx = e.clientX);
+    lb.addEventListener('pointerup', e => { if (sx === null || photos.length < 2) return; const d = e.clientX - sx; if (Math.abs(d) > 50) step(d < 0 ? 1 : -1); sx = null; });
+  }
+
+  /* ---------- barra fixa ---------- */
+  $('#barName').innerHTML = `${esc(name)}<span>${esc(c.version || '')}</span>`;
+  $('#barKv').innerHTML = [['Registo', c.year], ['Combustível', c.fuelShort], ['Quilómetros', c.km && c.km + ' km']].filter(r => r[1]).map(([a, b]) => `<div>${a}<b>${esc(b)}</b></div>`).join('');
+  $('#barPrice').textContent = c.price;
+  const bar = $('#bar');
+  new IntersectionObserver(([e]) => { const show = !e.isIntersecting && e.boundingClientRect.top < 0; bar.classList.toggle('show', show); bar.setAttribute('aria-hidden', !show); }, { threshold: 0 }).observe($('#infoCard'));
+
+  /* ---------- pedir informações ---------- */
+  const ask = $('#ask');
+  $('#askCar').textContent = full + ' · ' + c.price;
+  $('#aMsg').value = 'Tenho interesse na viatura ' + full + '.';
+  $$('[data-ask]').forEach(b => b.addEventListener('click', () => ask.showModal()));
+  $('#askClose').addEventListener('click', () => ask.close());
+  ask.addEventListener('click', e => { if (e.target === ask) ask.close(); });
+  $('#askForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const bad = [$('#aNome'), $('#aTel')].filter(i => !i.value.trim());
+    [$('#aNome'), $('#aTel')].forEach(i => i.style.borderColor = '');
+    if (bad.length) { bad.forEach(i => i.style.borderColor = '#ff5a4d'); bad[0].focus(); return; }
+    $('#aOk').style.display = 'block';
+  });
+
+  /* ---------- utilitários ---------- */
+  const toast = t => { const el = $('#toast'); el.textContent = t; el.classList.add('on'); setTimeout(() => el.classList.remove('on'), 2200); };
+  $('#uPrint').addEventListener('click', () => print());
+  $('#uShare').addEventListener('click', async () => {
+    const data = { title: full + ' — Auto Eclipse', url: location.href };
+    try { if (navigator.share) { await navigator.share(data); return; } } catch (e) { return; }
+    try { await navigator.clipboard.writeText(location.href); toast('Ligação copiada'); } catch (e) { toast('Copie a ligação do browser'); }
+  });
+
+  /* ---------- animações ---------- */
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    const el = e.target, sib = [...el.parentElement.children].filter(x => x.classList.contains('reveal'));
+    el.style.transitionDelay = (el.classList.contains('card') ? (sib.indexOf(el) % 3) * 90 : 0) + 'ms';
+    el.classList.add('in'); io.unobserve(el);
+  }), { threshold: .1, rootMargin: '0px 0px -5% 0px' });
+  $$('.reveal').forEach(el => io.observe(el));
+
+  if (hasGsap) {
+    const split = el => {
+      const walk = n => [...n.childNodes].forEach(ch => {
+        if (ch.nodeType === 3) {
+          const f = document.createDocumentFragment();
+          ch.textContent.split(/(\s+)/).forEach(t => {
+            if (!t.trim()) { f.append(t); return; }
+            const w = document.createElement('span'), i = document.createElement('span');
+            w.className = 'sw'; i.className = 'si'; i.textContent = t; w.append(i); f.append(w);
+          });
+          ch.replaceWith(f);
+        } else if (ch.nodeType === 1) walk(ch);
+      });
+      walk(el); return $$('.si', el);
+    };
+    const t = split($('#ttl'));
+    gsap.from(t, { yPercent: 115, duration: 1.3, ease: 'power4.out', stagger: .09, delay: .15 });
+    gsap.from('.spec div', { opacity: 0, y: 20, duration: .8, ease: 'power3.out', stagger: .05, delay: .5 });
+    gsap.from('.pr b', { opacity: 0, y: 24, duration: 1, ease: 'power3.out', delay: .4 });
+    $$('.eq li').forEach((li, i) => gsap.from(li, { opacity: 0, y: 18, duration: .6, ease: 'power3.out', delay: (i % 8) * .04, scrollTrigger: { trigger: li, start: 'top 94%', once: true } }));
+    $$('.extra div').forEach((d, i) => gsap.from(d, { opacity: 0, y: 20, duration: .7, delay: i * .08, ease: 'power3.out', scrollTrigger: { trigger: d, start: 'top 92%', once: true } }));
+    const rh = split($('.rel h2')); gsap.from(rh, { yPercent: 115, duration: 1.2, ease: 'power4.out', stagger: .08, scrollTrigger: { trigger: '.rel h2', start: 'top 88%', once: true } });
+  }
+
+  /* botões magnéticos + cursor */
+  if (fine && !reduce) {
+    $$('[data-mag]').forEach(b => {
+      b.addEventListener('pointermove', e => { const r = b.getBoundingClientRect(); b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .22}px,${(e.clientY - r.top - r.height / 2) * .3}px)`; });
+      b.addEventListener('pointerleave', () => b.style.transform = '');
+    });
+  }
+  if (hasGsap && fine) {
+    const cur = $('#cur'), dot = $('#curDot');
+    const cx = gsap.quickTo(cur, 'x', { duration: .35, ease: 'power3' }), cy = gsap.quickTo(cur, 'y', { duration: .35, ease: 'power3' });
+    const dx = gsap.quickTo(dot, 'x', { duration: .08 }), dy = gsap.quickTo(dot, 'y', { duration: .08 });
+    addEventListener('pointermove', e => { cur.classList.add('on'); dot.classList.add('on'); cx(e.clientX); cy(e.clientY); dx(e.clientX); dy(e.clientY); });
+    document.addEventListener('pointerover', e => {
+      const t = e.target.closest('a,button,input,select,textarea,.card,.gal-main');
+      const isCard = t && t.closest && t.closest('.card'), isGal = t && t.classList && t.classList.contains('gal-main');
+      cur.classList.toggle('hov', !!t && !isCard && !isGal); cur.classList.toggle('card', !!isCard || !!isGal);
+      cur.textContent = isCard ? 'Ver' : (isGal && photos.length ? 'Ampliar' : '');
+    });
+  }
+})();
+</script>
+</body>
+</html>
