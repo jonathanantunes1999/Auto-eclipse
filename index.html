@@ -19,11 +19,11 @@
 
 <!-- LOADER -->
 <div class="loader" id="loader" aria-hidden="true">
-  <img class="l-logo" src="assets/logo.webp" alt="">
-  <div class="l-eclipse"><div class="l-rays"></div><div class="l-sun"></div><div class="l-moon"></div></div>
-  <div class="l-num" id="count"></div>
-  <div class="l-label">A carregar</div>
-  <div class="l-bar"><i></i></div>
+  <div class="loader-in">
+    <div class="disc"></div><div class="ring"></div>
+    <img class="loader-logo" src="assets/logo.webp" alt="">
+    <div class="loader-count" id="count">000</div>
+  </div>
 </div>
 
 <nav id="nav">
@@ -235,16 +235,13 @@
   }
 
 
-  /* loader: a lua cobre o sol conforme o site carrega (progresso real, mínimo ~2,7 s) */
+  /* loader */
   const count = $('#count'), loader = $('#loader');
-  const digs = [0, 1, 2].map(() => { const d = document.createElement('span'); d.className = 'dg'; d.innerHTML = '<i>' + [...Array(10).keys()].map(k => '<span>' + k + '</span>').join('') + '</i>'; count.appendChild(d); return d; });
-  const pc = document.createElement('em'); pc.textContent = '%'; count.appendChild(pc);
-  function setNum(n) { const t = String(n).padStart(3, '0'); digs.forEach((d, k) => d.firstChild.style.setProperty('--d', t[k])); }
-  setNum(0);
-  const t0 = performance.now(), dur = reduce ? 50 : 2700;
-  let loaded = document.readyState === 'complete';
-  if (!loaded) addEventListener('load', () => loaded = true, { once: true });
-  function finish() {
+  let n = 0, t0 = performance.now(), dur = reduce ? 50 : 2300;
+  (function tick(t) {
+    n = Math.min(100, Math.round((t - t0) / dur * 100));
+    count.textContent = String(n).padStart(3, '0');
+    if (n < 100) return requestAnimationFrame(tick);
     loader.classList.add('done');
     document.body.classList.remove('lock');
     document.body.classList.add('ready');
@@ -252,14 +249,6 @@
     if (hasGsap) ScrollTrigger.refresh();
     heroGo();
     setTimeout(() => loader.remove(), 1600);
-  }
-  (function tick(t) {
-    let p = Math.min(1, (t - t0) / dur);
-    if (!loaded) p = Math.min(p, .92);
-    setNum(Math.round(p * 100));
-    loader.style.setProperty('--p', p);
-    if (p < 1) return requestAnimationFrame(tick);
-    setTimeout(finish, reduce ? 0 : 450);   // um instante em totalidade
   })(t0);
 
   /* nav */
