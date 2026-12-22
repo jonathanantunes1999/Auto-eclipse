@@ -153,6 +153,7 @@
         <div class="f"><input id="tel" name="tel" type="tel" placeholder=" " required autocomplete="tel"><label for="tel">Telemóvel</label></div>
         <div class="f"><select id="int" name="interesse"><option>Quero ver uma viatura</option><option>Quero avaliar a minha retoma</option><option>Quero uma simulação de crédito</option><option>Outro assunto</option></select><label for="int">Assunto</label></div>
         <div class="f"><textarea id="msg" name="msg" placeholder=" "></textarea><label for="msg">Mensagem (opcional)</label></div>
+        <label class="chk"><input type="checkbox" id="rgpd" required><span>Li e aceito a <a href="privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a>.</span></label>
         <button class="btn" type="submit" data-mag>Enviar pedido <svg><use href="#arr"/></svg></button>
         <p class="ok" id="ok" role="status">Recebido. Entramos em contacto em breve.</p>
       </form>
@@ -175,7 +176,7 @@
     </div>
     <div class="maps">
       <article class="mapcard reveal">
-        <div class="mapbox"><iframe title="Mapa: Auto Eclipse" src="https://www.google.com/maps?q=Rua%20Joaquim%20Pedro%20Monteiro%2026%2C%202600-162%20Vila%20Franca%20de%20Xira&hl=pt-PT&z=16&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe><span class="maptag">Stand</span></div>
+        <div class="mapbox"><iframe title="Mapa: Auto Eclipse" data-src="https://www.google.com/maps?q=Rua%20Joaquim%20Pedro%20Monteiro%2026%2C%202600-162%20Vila%20Franca%20de%20Xira&hl=pt-PT&z=16&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe><div class="map-consent"><p>Os mapas do Google usam cookies de terceiros. Precisamos da sua autorização para os mostrar.</p><div class="mc-b"><button class="btn" type="button" data-cookies-accept>Aceitar e ver mapa</button><a class="btn ghost" href="https://www.google.com/maps/search/?api=1&query=Rua%20Joaquim%20Pedro%20Monteiro%2026%2C%202600-162%20Vila%20Franca%20de%20Xira" target="_blank" rel="noopener">Abrir no Google Maps</a></div></div><span class="maptag">Stand</span></div>
         <div class="mapinfo">
           <h3>Auto Eclipse</h3>
           <p>Rua Joaquim Pedro Monteiro n.º 26<br>2600-162 Vila Franca de Xira</p>
@@ -184,7 +185,7 @@
         </div>
       </article>
       <article class="mapcard reveal">
-        <div class="mapbox"><iframe title="Mapa: Auto Eclipse e Oficina" src="https://www.google.com/maps?q=Rua%20Gago%20Coutinho%2042%2C%202600-017%20Vila%20Franca%20de%20Xira&hl=pt-PT&z=16&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe><span class="maptag">Oficina</span></div>
+        <div class="mapbox"><iframe title="Mapa: Auto Eclipse e Oficina" data-src="https://www.google.com/maps?q=Rua%20Gago%20Coutinho%2042%2C%202600-017%20Vila%20Franca%20de%20Xira&hl=pt-PT&z=16&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe><div class="map-consent"><p>Os mapas do Google usam cookies de terceiros. Precisamos da sua autorização para os mostrar.</p><div class="mc-b"><button class="btn" type="button" data-cookies-accept>Aceitar e ver mapa</button><a class="btn ghost" href="https://www.google.com/maps/search/?api=1&query=Rua%20Gago%20Coutinho%2042%2C%202600-017%20Vila%20Franca%20de%20Xira" target="_blank" rel="noopener">Abrir no Google Maps</a></div></div><span class="maptag">Oficina</span></div>
         <div class="mapinfo">
           <h3>Auto Eclipse e Oficina</h3>
           <p>Rua Gago Coutinho n.º 42<br>2600-017 Vila Franca de Xira</p>
@@ -199,6 +200,7 @@
 <footer>
   <img src="assets/logo.webp" alt="Auto Eclipse">
   <span>© <span id="yr"></span> Auto Eclipse – Comércio Automóvel Lda · NIF 504776541</span>
+  <div class="flinks"><a href="privacidade.html">Privacidade</a><a href="privacidade.html#cookies">Cookies</a><button type="button" data-cookies-open>Definições de cookies</button><a href="https://www.livroreclamacoes.pt" target="_blank" rel="noopener">Livro de Reclamações</a></div>
 </footer>
 
 <a class="btn sticky-call" href="tel:+351966097081">Ligar agora</a>
@@ -206,6 +208,7 @@
 
 <div class="cur" id="cur" aria-hidden="true"></div><div class="cur-dot" id="curDot" aria-hidden="true"></div>
 <script src="assets/cars.js"></script>
+<script src="assets/legal.js" defer></script>
 <script src="assets/vendor/gsap.min.js"></script>
 <script src="assets/vendor/ScrollTrigger.min.js"></script>
 <script src="assets/vendor/lenis.min.js"></script>
@@ -522,6 +525,7 @@
     const nome = $('#nome'), tel = $('#tel');
     [nome, tel].forEach(i => i.style.borderColor = '');
     const bad = [nome, tel].filter(i => !i.value.trim());
+    if (!$('#rgpd').checked) { $('#rgpd').focus(); $('#rgpd').closest('.chk').classList.add('err'); return; }
     if (bad.length) { bad.forEach(i => i.style.borderColor = '#ff5a4d'); bad[0].focus(); return; }
     $('#ok').style.display = 'block'; e.target.reset();
   });

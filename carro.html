@@ -166,6 +166,7 @@ dialog[open]{animation:pop .6s var(--ease)}
 <footer>
   <img src="assets/logo.webp" alt="Auto Eclipse">
   <span>© <span id="yr"></span> Auto Eclipse – Comércio Automóvel Lda · NIF 504776541</span>
+  <div class="flinks"><a href="privacidade.html">Privacidade</a><a href="privacidade.html#cookies">Cookies</a><button type="button" data-cookies-open>Definições de cookies</button><a href="https://www.livroreclamacoes.pt" target="_blank" rel="noopener">Livro de Reclamações</a></div>
 </footer>
 
 <div class="bar" id="bar" aria-hidden="true">
@@ -194,6 +195,7 @@ dialog[open]{animation:pop .6s var(--ease)}
     <div class="f"><input id="aNome" placeholder=" " required autocomplete="name"><label for="aNome">Nome</label></div>
     <div class="f"><input id="aTel" type="tel" placeholder=" " required autocomplete="tel"><label for="aTel">Telemóvel</label></div>
     <div class="f"><textarea id="aMsg" placeholder=" "></textarea><label for="aMsg">Mensagem (opcional)</label></div>
+    <label class="chk"><input type="checkbox" id="aRgpd" required><span>Li e aceito a <a href="privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a>.</span></label>
     <button class="btn" type="submit">Enviar pedido <svg><use href="#arr"/></svg></button>
     <p class="ok" id="aOk" role="status">Recebido. Entramos em contacto em breve.</p>
   </form>
@@ -204,6 +206,7 @@ dialog[open]{animation:pop .6s var(--ease)}
 <div class="cur" id="cur" aria-hidden="true"></div><div class="cur-dot" id="curDot" aria-hidden="true"></div>
 
 <script src="assets/cars.js"></script>
+<script src="assets/legal.js" defer></script>
 <script src="assets/vendor/gsap.min.js"></script>
 <script src="assets/vendor/ScrollTrigger.min.js"></script>
 <script src="assets/vendor/lenis.min.js"></script>
@@ -377,6 +380,7 @@ dialog[open]{animation:pop .6s var(--ease)}
   $('#askForm').addEventListener('submit', e => {
     e.preventDefault();
     const bad = [$('#aNome'), $('#aTel')].filter(i => !i.value.trim());
+    if (!$('#aRgpd').checked) { $('#aRgpd').closest('.chk').classList.add('err'); return; }
     [$('#aNome'), $('#aTel')].forEach(i => i.style.borderColor = '');
     if (bad.length) { bad.forEach(i => i.style.borderColor = '#ff5a4d'); bad[0].focus(); return; }
     $('#aOk').style.display = 'block';
