@@ -159,6 +159,7 @@
       <div class="info-list reveal">
         <div><small>Auto Eclipse</small>Rua Joaquim Pedro Monteiro n.º 26<br>2600-162 Vila Franca de Xira<br><a href="tel:+351263283102">263 283 102</a> · <a href="tel:+351966097081">966 097 081</a></div>
         <div><small>Auto Eclipse e Oficina</small>Rua Gago Coutinho n.º 42<br>2600-017 Vila Franca de Xira<br><a href="tel:+351263299153">263 299 153</a> · <a href="tel:+351969196725">969 196 725</a></div>
+        <div><small>WhatsApp</small><a href="https://wa.me/351966097081" target="_blank" rel="noopener">966 097 081</a></div>
         <div><small>Email</small><a href="mailto:geral@autoeclipse.pt">geral@autoeclipse.pt</a></div>
         <div><small>Horário</small>Seg–Sex 09:00–13:00 e 15:00–19:00<br>Sáb 09:00–13:00 (stand)<br><span class="fine">Domingo por marcação.</span></div>
       </div>
@@ -172,6 +173,7 @@
 </footer>
 
 <a class="btn sticky-call" href="tel:+351966097081">Ligar agora</a>
+<a class="wa-fab" href="https://wa.me/351966097081?text=Ol%C3%A1!%20Vi%20o%20site%20da%20Auto%20Eclipse%20e%20gostava%20de%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><i></i><span>Falar no WhatsApp</span></a>
 
 <div class="cur" id="cur" aria-hidden="true"></div><div class="cur-dot" id="curDot" aria-hidden="true"></div>
 <script src="assets/cars.js"></script>
@@ -222,7 +224,7 @@
   addEventListener('scroll', () => {
     const y = scrollY;
     nav.classList.toggle('scrolled', y > 40);
-    $('.sticky-call').classList.toggle('show', y > innerHeight * .9);
+    const sc = y > innerHeight * .9; $('.sticky-call').classList.toggle('show', sc); document.body.classList.toggle('bar-on', sc && innerWidth <= 720);
   }, { passive: true });
   const burger = $('#burger');
   burger.addEventListener('click', () => {

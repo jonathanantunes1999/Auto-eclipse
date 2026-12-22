@@ -311,3 +311,15 @@ body::after{inset:-30%;animation:grain 1.2s steps(6) infinite}
 .more-wrap{text-align:center;margin-top:40px}
 .card.off{display:none}
 [hidden]{display:none!important}
+
+/* WhatsApp */
+.wa-fab{position:fixed;right:clamp(16px,2vw,28px);bottom:clamp(16px,2vw,28px);z-index:70;display:flex;align-items:center;gap:0;height:58px;min-width:58px;border-radius:99px;background:rgba(14,14,16,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(37,211,102,.45);color:#25d366;overflow:hidden;transition:bottom .6s var(--ease),border-color .3s,background .3s,gap .4s var(--ease),padding .4s var(--ease),transform .4s var(--ease)}
+.wa-fab i{flex:0 0 58px;height:58px;display:block;background:currentColor;-webkit-mask:url(brands/whatsapp.svg) center/28px no-repeat;mask:url(brands/whatsapp.svg) center/28px no-repeat}
+.wa-fab span{max-width:0;opacity:0;white-space:nowrap;font-size:14px;font-weight:600;color:var(--txt);transition:max-width .5s var(--ease),opacity .4s,padding .4s}
+.wa-fab:hover{border-color:#25d366;background:rgba(14,14,16,.96)}
+.wa-fab:hover span{max-width:200px;opacity:1;padding-right:22px}
+.wa-fab::after{content:"";position:absolute;inset:-1px;border-radius:inherit;border:1px solid #25d366;opacity:0;animation:waPulse 3.4s ease-out infinite;pointer-events:none}
+@keyframes waPulse{0%{transform:scale(1);opacity:.55}80%,100%{transform:scale(1.35);opacity:0}}
+body.bar-on .wa-fab{bottom:clamp(88px,10vw,104px)}
+@media(max-width:720px){.wa-fab{height:52px;min-width:52px}.wa-fab i{flex-basis:52px;height:52px}body.bar-on .wa-fab{bottom:88px}}
+@media print{.wa-fab{display:none}}

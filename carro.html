@@ -56,6 +56,7 @@
 .spec dd{font-size:16px;font-weight:500}
 .cta-r{display:grid;gap:10px;margin-top:22px}
 .cta-r .btn{justify-content:center}
+.wa-btn{border-color:rgba(37,211,102,.45)!important;color:#25d366!important}.wa-btn:hover{background:rgba(37,211,102,.1)!important}
 .util{display:flex;gap:22px;margin-top:20px;flex-wrap:wrap}
 .util button{background:none;border:0;color:var(--mut);font:inherit;font-size:13px;letter-spacing:.06em;cursor:pointer;display:inline-flex;gap:8px;align-items:center;transition:color .3s}
 .util button:hover{color:var(--gold)}
@@ -198,6 +199,7 @@ dialog[open]{animation:pop .6s var(--ease)}
   </form>
 </dialog>
 
+<a class="wa-fab" id="wa" href="https://wa.me/351966097081" target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><i></i><span>Falar no WhatsApp</span></a>
 <div class="toast" id="toast" role="status"></div>
 <div class="cur" id="cur" aria-hidden="true"></div><div class="cur-dot" id="curDot" aria-hidden="true"></div>
 
@@ -284,6 +286,7 @@ dialog[open]{animation:pop .6s var(--ease)}
         <div class="cta-r">
           <a class="btn" href="tel:+351966097081" data-mag>Ligar ao comercial</a>
           <button class="btn ghost" type="button" data-ask>Pedir mais informações</button>
+          <a class="btn ghost wa-btn" href="#" id="waBtn" target="_blank" rel="noopener">Falar no WhatsApp</a>
         </div>
         <div class="util">
           <button type="button" id="uPrint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2M7 14h10v7H7z"/></svg>Criar PDF / Imprimir</button>
@@ -358,7 +361,11 @@ dialog[open]{animation:pop .6s var(--ease)}
   $('#barKv').innerHTML = [['Registo', c.year], ['Combustível', c.fuelShort], ['Quilómetros', c.km && c.km + ' km']].filter(r => r[1]).map(([a, b]) => `<div>${a}<b>${esc(b)}</b></div>`).join('');
   $('#barPrice').textContent = c.price;
   const bar = $('#bar');
-  new IntersectionObserver(([e]) => { const show = !e.isIntersecting && e.boundingClientRect.top < 0; bar.classList.toggle('show', show); bar.setAttribute('aria-hidden', !show); }, { threshold: 0 }).observe($('#infoCard'));
+  new IntersectionObserver(([e]) => { const show = !e.isIntersecting && e.boundingClientRect.top < 0; bar.classList.toggle('show', show); document.body.classList.toggle('bar-on', show); bar.setAttribute('aria-hidden', !show); }, { threshold: 0 }).observe($('#infoCard'));
+
+  /* ---------- WhatsApp com a viatura na mensagem ---------- */
+  const waUrl = 'https://wa.me/351966097081?text=' + encodeURIComponent('Olá! Tenho interesse na viatura ' + full + ' (' + c.price + '). ' + location.href);
+  $('#wa').href = waUrl; $('#waBtn').href = waUrl;
 
   /* ---------- pedir informações ---------- */
   const ask = $('#ask');
