@@ -376,3 +376,15 @@ footer{gap:14px 28px}
 .map-consent p{color:var(--mut);font-size:14px;max-width:34ch}
 .mc-b{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
 .mc-b .btn{padding:11px 20px;font-size:13px}
+
+/* telemovel: acertos do teste */
+@media(max-width:720px){
+  .hero-cta .ghost{display:none}
+  .map-consent{padding-top:64px}
+  .flinks{gap:0 22px}
+  .flinks a,.flinks button{padding:11px 0}
+}
+
+@media(max-width:720px){
+  .info-list a,.mapinfo dd a,.cb-p a{display:inline-block;padding:10px 4px;margin:-10px -4px}
+}
