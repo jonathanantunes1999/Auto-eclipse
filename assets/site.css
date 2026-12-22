@@ -358,16 +358,18 @@ footer{gap:14px 28px}
 .chk.err{color:#ff8a7f}.chk.err input{border-color:#ff5a4d}
 
 /* aviso de cookies */
-.cookie-bar{position:fixed;left:clamp(14px,2vw,28px);bottom:clamp(14px,2vw,28px);z-index:160;width:min(420px,calc(100vw - 28px));padding:22px 24px;border-radius:22px;background:rgba(16,16,18,.94);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.5);opacity:0;transform:translateY(24px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
-.cookie-bar.on{opacity:1;transform:none}
+.cookie-bar{position:fixed;left:50%;top:50%;z-index:160;width:min(460px,calc(100vw - 28px));padding:28px 30px;border-radius:26px;background:rgba(16,16,18,.96);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--line);box-shadow:0 30px 90px rgba(0,0,0,.65);opacity:0;transform:translate(-50%,-46%) scale(.97);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.cookie-bar.on{opacity:1;transform:translate(-50%,-50%)}
+.cookie-veil{position:fixed;inset:0;z-index:159;background:rgba(5,5,6,.45);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .6s}
+.cookie-veil.on{opacity:1}
 .cookie-bar[hidden]{display:none}
 .cb-t{font-size:11px;letter-spacing:.25em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
 .cb-p{font-size:14px;color:#bdb9ae;line-height:1.55}
 .cb-p a{color:var(--txt);border-bottom:1px solid rgba(255,255,255,.3)}
 .cb-b{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
 .cb-b .btn{padding:11px 20px;font-size:13px}
-@media(max-width:720px){.cookie-bar{bottom:12px;left:12px;right:12px;width:auto}}
-@media print{.cookie-bar{display:none}}
+@media(max-width:720px){.cookie-bar{padding:24px 22px}}
+@media print{.cookie-bar,.cookie-veil{display:none}}
 
 /* mapas: espaço de consentimento */
 .map-consent{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:16px;padding:24px;text-align:center;background:radial-gradient(circle at 50% 40%,#1b1b1f,#0c0c0e);transition:opacity .5s,visibility .5s}

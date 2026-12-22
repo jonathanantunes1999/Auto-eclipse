@@ -24,10 +24,11 @@
     <p class="cb-t">Cookies</p>
     <p class="cb-p">Usamos apenas o necessário para o site funcionar. Com a sua autorização, carregamos também os mapas do Google, que usam cookies de terceiros. Pode mudar de ideias quando quiser. <a href="privacidade.html#cookies">Saber mais</a></p>
     <div class="cb-b"><button type="button" class="btn" data-cb="all">Aceitar</button><button type="button" class="btn ghost" data-cb="necessary">Só os necessários</button></div>`;
-  document.body.appendChild(bar);
+  const veil = document.createElement('div'); veil.className = 'cookie-veil';
+  document.body.appendChild(veil); document.body.appendChild(bar);
 
-  const show = () => { bar.hidden = false; requestAnimationFrame(() => bar.classList.add('on')); };
-  const hide = () => { bar.classList.remove('on'); setTimeout(() => bar.hidden = true, 500); };
+  const show = () => { bar.hidden = false; requestAnimationFrame(() => { bar.classList.add('on'); veil.classList.add('on'); }); };
+  const hide = () => { bar.classList.remove('on'); veil.classList.remove('on'); setTimeout(() => bar.hidden = true, 500); };
   function choose(v) { put(v); hide(); v === 'all' ? loadMaps() : unloadMaps(); }
 
   bar.addEventListener('click', e => { const b = e.target.closest('[data-cb]'); if (b) choose(b.dataset.cb); });
