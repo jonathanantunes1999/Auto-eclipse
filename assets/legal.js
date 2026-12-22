@@ -38,5 +38,11 @@
 
   const v = get();
   if (v === 'all') loadMaps();
-  if (!v) setTimeout(show, 1800);
+  if (!v) {
+    // espera que o loading termine (body.ready) antes de mostrar o aviso; no máximo 6 s
+    const t0 = Date.now();
+    const w = setInterval(() => {
+      if (document.body.classList.contains('ready') || Date.now() - t0 > 6000) { clearInterval(w); setTimeout(show, 1200); }
+    }, 200);
+  }
 })();

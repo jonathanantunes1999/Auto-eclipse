@@ -19,10 +19,11 @@
 
 <!-- LOADER -->
 <div class="loader" id="loader" aria-hidden="true">
-  <div class="loader-in">
-    <div class="disc"></div><div class="ring"></div>
-    <img class="loader-logo" src="assets/logo.webp" alt="">
-    <div class="loader-count" id="count">000</div>
+  <div class="l-wrap">
+    <div class="l-eclipse"><div class="l-rays"></div><div class="l-sun"></div><div class="l-moon"></div></div>
+    <img class="l-logo" src="assets/logo.webp" alt="">
+    <div class="l-meta"><span>A carregar</span><b id="count">000</b></div>
+    <div class="l-bar"><i></i></div>
   </div>
 </div>
 
@@ -235,13 +236,12 @@
   }
 
 
-  /* loader */
+  /* loader: a lua cobre o sol conforme o site carrega (progresso real, mínimo ~2,7 s) */
   const count = $('#count'), loader = $('#loader');
-  let n = 0, t0 = performance.now(), dur = reduce ? 50 : 2300;
-  (function tick(t) {
-    n = Math.min(100, Math.round((t - t0) / dur * 100));
-    count.textContent = String(n).padStart(3, '0');
-    if (n < 100) return requestAnimationFrame(tick);
+  const t0 = performance.now(), dur = reduce ? 50 : 2700;
+  let loaded = document.readyState === 'complete';
+  if (!loaded) addEventListener('load', () => loaded = true, { once: true });
+  function finish() {
     loader.classList.add('done');
     document.body.classList.remove('lock');
     document.body.classList.add('ready');
@@ -249,6 +249,14 @@
     if (hasGsap) ScrollTrigger.refresh();
     heroGo();
     setTimeout(() => loader.remove(), 1600);
+  }
+  (function tick(t) {
+    let p = Math.min(1, (t - t0) / dur);
+    if (!loaded) p = Math.min(p, .92);
+    count.textContent = String(Math.round(p * 100)).padStart(3, '0');
+    loader.style.setProperty('--p', p);
+    if (p < 1) return requestAnimationFrame(tick);
+    setTimeout(finish, reduce ? 0 : 450);   // um instante em totalidade
   })(t0);
 
   /* nav */
