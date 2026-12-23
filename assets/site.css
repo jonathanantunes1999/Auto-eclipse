@@ -388,3 +388,9 @@ footer{gap:14px 28px}
 @media(max-width:720px){
   .info-list a,.mapinfo dd a,.cb-p a{display:inline-block;padding:10px 4px;margin:-10px -4px}
 }
+
+/* menu móvel: o desfoque da barra prende o menu "fixed" à altura da barra; desligar enquanto o menu está aberto */
+body.menu-open nav,body.menu-open nav.scrolled{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--bg)}
+@media(max-width:720px){
+  body.menu-open .links{background:var(--bg)}
+}
