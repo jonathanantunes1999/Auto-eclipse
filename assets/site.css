@@ -394,3 +394,6 @@ body.menu-open nav,body.menu-open nav.scrolled{backdrop-filter:none;-webkit-back
 @media(max-width:720px){
   body.menu-open .links{background:var(--bg)}
 }
+
+/* menu móvel: sem animação ao abrir (o desfoque a desaparecer devagar mantinha o menu preso à barra) */
+body.menu-open nav,body.menu-open nav.scrolled{transition:none!important}
